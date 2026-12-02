@@ -6,15 +6,23 @@
 <title>당신과 운명인 케로로 캐릭터</title>
 <script>
   // 나무위키 문서 제목. 동명이인이 있는 캐릭터는 "(케로로)"을 붙여 둠.
+  // 나무위키에 단독 문서가 없는 캐릭터(우레레, 니시자와 바이어, 토로로, 아리사, 사부로, 케론)는 제외함.
   const characters = [
     "케로로", "타마마", "기로로", "쿠루루", "도로로",
     "히나타 나츠미", "히나타 후유키", "히나타 아키",
-    "니시자와 모모카", "니시자와 바이어", "사부로", "앙골 모아",
-    "푸루루", "가루루", "토로로", "아리사",
-    "케론", "메케케", "우레레", "카라라"
+    "니시자와 모모카", "앙골 모아",
+    "푸루루", "가루루", "메케케", "카라라"
   ];
 
-  const name = characters[Math.floor(Math.random() * characters.length)];
+  // 운명은 한 번 정해지면 바뀌지 않음: 처음 뽑은 캐릭터를 브라우저에 저장해두고,
+  // 다음부터는 새로 뽑지 않고 저장된 그 캐릭터로만 이동함.
+  const KEY = "keroro_rancha_destiny";
+  let name = null;
+  try { name = localStorage.getItem(KEY); } catch (e) {}
+  if (!name || characters.indexOf(name) === -1) {
+    name = characters[Math.floor(Math.random() * characters.length)];
+    try { localStorage.setItem(KEY, name); } catch (e) {}
+  }
 
   // replace: 뒤로가기 눌렀을 때 다시 이 페이지로 와서 또 넘어가는 걸 막아줌
   location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
