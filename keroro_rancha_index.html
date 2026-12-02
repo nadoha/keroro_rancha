@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>당신과 운명인 케로로 캐릭터</title>
+<script>
+  // 나무위키 문서 제목. 동명이인이 있는 캐릭터는 "(케로로)"을 붙여 둠.
+  const characters = [
+    "케로로", "타마마", "기로로", "쿠루루", "도로로",
+    "히나타 나츠미", "히나타 후유키", "히나타 아키",
+    "니시자와 모모카", "니시자와 바이어", "사부로", "앙골 모아",
+    "푸루루", "가루루", "토로로", "아리사",
+    "케론", "메케케", "우레레", "카라라"
+  ];
+
+  const name = characters[Math.floor(Math.random() * characters.length)];
+
+  // replace: 뒤로가기 눌렀을 때 다시 이 페이지로 와서 또 넘어가는 걸 막아줌
+  location.replace("https://namu.wiki/Go?q=" + encodeURIComponent(name));
+</script>
+</head>
+<body>
+</body>
+</html>
