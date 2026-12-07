@@ -35,31 +35,31 @@ const DOCS = [
   "라비(개구리 중사 케로로)"
 ];
 
-// Draft table: [+2 answers, +1 answers, realistic max].
+// [+2 answers, +1 answers, realistic max]. Includes the two added questions.
 const TABLE = {
-  "케로로": [2, 3, 7],
-  "타마마": [2, 5, 9],
-  "기로로": [1, 7, 8],
-  "쿠루루": [2, 4, 8],
-  "도로로": [2, 3, 7],
-  "앙골 모아": [2, 4, 8],
-  "히나타 후유키": [2, 3, 7],
-  "히나타 나츠미": [2, 3, 7],
-  "히나타 아키": [1, 5, 7],
-  "히나타 아키나": [1, 6, 8],
-  "니시자와 모모카": [2, 6, 9],
-  "호조 무츠미": [1, 6, 7],
-  "아즈마야 코유키": [2, 2, 6],
-  "가루루": [2, 3, 7],
-  "타루루": [2, 3, 7],
-  "푸루루": [2, 4, 8],
-  "토로로": [2, 3, 7],
-  "조루루": [1, 7, 9],
-  "메케케": [2, 2, 5],
-  "카라라": [1, 8, 8],
-  "알리사 서전크로스": [2, 3, 6],
-  "556": [2, 4, 6],
-  "라비": [2, 3, 7]
+  "케로로": [2, 4, 8],
+  "타마마": [2, 6, 10],
+  "기로로": [1, 8, 9],
+  "쿠루루": [2, 5, 9],
+  "도로로": [2, 5, 9],
+  "앙골 모아": [2, 5, 9],
+  "히나타 후유키": [2, 4, 8],
+  "히나타 나츠미": [2, 4, 8],
+  "히나타 아키": [2, 5, 9],
+  "히나타 아키나": [2, 6, 10],
+  "니시자와 모모카": [2, 7, 10],
+  "호조 무츠미": [2, 6, 9],
+  "아즈마야 코유키": [3, 2, 8],
+  "가루루": [3, 3, 9],
+  "타루루": [2, 4, 8],
+  "푸루루": [2, 5, 9],
+  "토로로": [2, 5, 8],
+  "조루루": [1, 8, 10],
+  "메케케": [3, 2, 7],
+  "카라라": [1, 9, 9],
+  "알리사 서전크로스": [3, 4, 9],
+  "556": [3, 4, 8],
+  "라비": [2, 4, 8]
 };
 
 const SPEC = {
@@ -152,6 +152,24 @@ const SPEC = {
         { text: "문을 잠그고, 이상한 기척은 그냥 안 넘겨. 지켜 보는 타입이야.", scores: [["아즈마야 코유키", 2], ["알리사 서전크로스", 1], ["기로로", 1], ["조루루", 1], ["가루루", 1]] },
         { text: "인형이나 물건을 늘어놓고 혼자 대화하거나, 누군가를 관찰해.", scores: [["메케케", 2], ["토로로", 1], ["카라라", 1]] },
         { text: "따뜻한 거나 챙겨 먹고, 내일 컨디션을 생각하며 일찍 누워.", scores: [["푸루루", 2], ["히나타 아키나", 1], ["히나타 아키", 1]] }
+      ]
+    },
+    {
+      text: "네가 한 일을 다른 사람이 자기 거라고 해. 너는?",
+      choices: [
+        { text: "말해 봤자 몰라. 나는 내 작업으로 돌아가.", scores: [["호조 무츠미", 2], ["조루루", 1], ["도로로", 1]] },
+        { text: "앞에서는 웃어 넘기고, 허점은 뒤에서 정리해.", scores: [["메케케", 2], ["토로로", 1], ["알리사 서전크로스", 1]] },
+        { text: "말은 짧게 해. 해야 할 일은 내가 끝내 놔.", scores: [["아즈마야 코유키", 2], ["기로로", 1], ["토로로", 1]] },
+        { text: "따지느라 밤샐 바엔, 커피 마시고 내 할 일 하지.", scores: [["히나타 아키", 2], ["케로로", 1], ["쿠루루", 1]] }
+      ]
+    },
+    {
+      text: "좋아하는 사람이 힘들어 보여. 너는?",
+      choices: [
+        { text: "티 안 나게 근처를 봐. 정말 위험할 때만 나타나.", scores: [["알리사 서전크로스", 2], ["니시자와 모모카", 1], ["도로로", 1]] },
+        { text: "바로 붙어서 물어봐. 혼자 삭히게 두진 않아.", scores: [["가루루", 2], ["히나타 나츠미", 1], ["히나타 후유키", 1], ["카라라", 1], ["라비", 1]] },
+        { text: "웃기거나 맛있는 걸 사 와. 일단 얼굴부터 풀게 해.", scores: [["556", 2], ["타마마", 1], ["앙골 모아", 1], ["타루루", 1]] },
+        { text: "말은 잘 안 나와. 따뜻한 걸 챙겨 두고, 뒤치다꺼리를 해.", scores: [["히나타 아키나", 2], ["푸루루", 1]] }
       ]
     }
   ],
@@ -545,7 +563,7 @@ function run() {
   }
 
   if (data.characters.length !== 23) fail("expected 23 characters");
-  if (data.questions.length !== 10) fail("expected 10 questions");
+  if (data.questions.length !== 12) fail("expected 12 questions");
   const docs = data.characters.map(function (character) { return character.doc; });
   if (JSON.stringify(docs) !== JSON.stringify(DOCS)) fail("namuwiki titles differ");
   const docSet = new Set(docs);
@@ -640,9 +658,10 @@ function run() {
 
   let paths = 0;
   let mismatches = 0;
-  const picks = new Array(10);
+  const questionCount = data.questions.length;
+  const picks = new Array(questionCount);
   function walk(questionIndex) {
-    if (questionIndex === 10) {
+    if (questionIndex === questionCount) {
       paths += 1;
       const fromPage = pageWinner(data, picks);
       const fromRef = referenceWinner(data, picks);
@@ -655,7 +674,7 @@ function run() {
     }
   }
   walk(0);
-  if (paths !== 1048576) fail("path count " + paths);
+  if (paths !== 16777216) fail("path count " + paths);
   if (mismatches) fail("page scorer mismatches on " + mismatches + " paths");
 
   const snippets = [
@@ -682,7 +701,14 @@ function run() {
     "결과 보기",
     "이런 점이 닮았어",
     "잘 맞는 캐릭터",
-    "질문 10개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.",
+    "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.",
+    "이 결과, 너랑 맞는 것 같아?",
+    "완전 나야",
+    "음… 좀 아닌데?",
+    "역시 운명이었어",
+    "운명은 원래 받아들이는 거야",
+    "친구한테도 해보라고 공유해봐",
+    "keroro_rancha_fit",
     "나와 어울리는 케로로 캐릭터는?",
     '"결과 보기" : "다음"',
     'textContent = "이전"',
@@ -693,6 +719,12 @@ function run() {
   });
   if (html.indexOf("keroro_rancha_destiny") !== -1) fail("page uses the old destiny key");
   if (html.indexOf("i.namu.wiki") !== -1) fail("hotlinked namu image");
+  const namuAt = html.indexOf('textContent = "나무위키에서 보기"');
+  const askAt = html.indexOf("친구한테도 해보라고 공유해봐");
+  const shareAt = html.indexOf('textContent = "공유하기"');
+  if (namuAt < 0 || askAt < 0 || shareAt < 0 || !(namuAt < askAt && askAt < shareAt)) {
+    fail("share button should sit under the fit prompt");
+  }
   if (/<script[^>]+src=/i.test(html)) fail("external script");
   if (/googletagmanager|google-analytics|gtag\(|facebook\.net|fonts\.googleapis/i.test(html)) {
     fail("external tracker or font");
