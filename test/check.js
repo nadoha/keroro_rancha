@@ -186,6 +186,8 @@ const SPEC = {
         "만담이랑 개그에 소질 있고, 해야 할 집안일은 최대한 미루는 타입이야."
       ],
       match: "히나타 후유키(강우주)",
+      clash: "히나타 나츠미(강한별)",
+      clashReason: "맨날 나츠미에게 당함",
       share: "난 케로로. 마감은 내일의 나 담당"
     },
     {
@@ -200,6 +202,8 @@ const SPEC = {
         "단맛이랑 과자, 빵은 배신하지 않는다고 믿는 쪽이야."
       ],
       match: "니시자와 모모카(유나라)",
+      clash: "기로로",
+      clashReason: "의견 다르면 하극상",
       share: "난 타마마. 평소엔 착하고 화나면 폭발"
     },
     {
@@ -214,6 +218,8 @@ const SPEC = {
         "군고구마, 고양이, 장비 손질처럼 소소하고 확실한 걸 좋아해."
       ],
       match: "히나타 나츠미(강한별)",
+      clash: "쿠루루",
+      clashReason: "초반부터 견원지간",
       share: "난 기로로. 마음은 있어도 먼저 안 말해"
     },
     {
@@ -228,6 +234,8 @@ const SPEC = {
         "사빈(호조 무츠미)처럼 별난 사람이랑은 금방 죽이 맞아."
       ],
       match: "호조 무츠미(사빈)",
+      clash: "앙골 모아",
+      clashReason: "순한 기운이 천적",
       share: "난 쿠루루. 장난은 설계부터 들어가지"
     },
     {
@@ -242,6 +250,8 @@ const SPEC = {
         "친구들이 자기만 빼고 가는 거에 약하고, 낫토처럼 호불호 강한 것도 잘 먹어."
       ],
       match: "아즈마야 코유키(권설화)",
+      clash: "케로로",
+      clashReason: "친구인데 옛 트라우마",
       share: "난 도로로. 강한데 평화파, 존재감만 아쉬워"
     },
     {
@@ -256,6 +266,7 @@ const SPEC = {
         "겉모습은 순진한 소녀인데, 본래 힘은 기절할 정도로 커."
       ],
       match: "케로로",
+      clash: null,
       share: "난 앙골 모아. 낮잠 한 번에 일정이 무너짐"
     },
     {
@@ -270,6 +281,7 @@ const SPEC = {
         "친구 숙제를 같이 봐 주거나, 늦은 사람을 먼저 걱정하는 타입이야."
       ],
       match: "케로로",
+      clash: null,
       share: "난 강우주. 운동은 싫고 오컬트는 좋아"
     },
     {
@@ -284,6 +296,8 @@ const SPEC = {
         "623 오빠(사빈)를 동경하고, 군고구마 같은 소소한 것도 좋아해."
       ],
       match: "기로로",
+      clash: "케로로",
+      clashReason: "매일 혼내 주는 앙숙",
       share: "난 강한별. 수상하면 절대 그냥 안 넘어가"
     },
     {
@@ -298,6 +312,7 @@ const SPEC = {
         "애완동물은 질색이지만, 케로로만은 마음에 들어 할 정도로 사람은 가려서 봐."
       ],
       match: "케로로",
+      clash: null,
       share: "난 홍미나. 상냥한데 일과 교육은 칼이야"
     },
     {
@@ -312,6 +327,7 @@ const SPEC = {
         "투니버스에서 개인 이름은 안 나오고, 케로로는 이 사람을 장군님이라고 불러."
       ],
       match: "히나타 아키(홍미나)",
+      clash: null,
       share: "난 아키나. 말은 짧고 도량은 넓어"
     },
     {
@@ -326,6 +342,7 @@ const SPEC = {
         "선물도, 마음도 크게 준비하는데 주고 나면 괜히 복잡해져."
       ],
       match: "히나타 후유키(강우주)",
+      clash: null,
       share: "난 유나라. 고백할 기회만 계속 노리는 중"
     },
     {
@@ -340,6 +357,7 @@ const SPEC = {
         "쿠루루에게 받은 펜으로, 쓴 것을 현실로 만들 수 있어."
       ],
       match: "쿠루루",
+      clash: null,
       share: "난 사빈. 낮엔 선배, 밤엔 623"
     },
     {
@@ -354,6 +372,7 @@ const SPEC = {
         "선물은 실용적으로, 위기는 문 잠그고 기척부터 살피는 쪽이야."
       ],
       match: "도로로",
+      clash: null,
       share: "난 권설화. 지키는 일은 조용히 해"
     },
     {
@@ -368,6 +387,7 @@ const SPEC = {
         "동생이 형이라고 불러 주는 걸 좋아할 만큼, 의외로 그 관계에 약해."
       ],
       match: "기로로",
+      clash: null,
       share: "난 가루루. 대충은 안 되고 일정은 내가 쥐어"
     },
     {
@@ -382,6 +402,7 @@ const SPEC = {
         "팀의 리더를 맡으면 옆길로 새서, 같이 하는 사람들이 속 타기도 해."
       ],
       match: "타마마",
+      clash: null,
       share: "난 타루루. 사부님 말은 듣는데 옆길로 잘 새"
     },
     {
@@ -396,6 +417,7 @@ const SPEC = {
         "간식이든 밤이든, 일단 몸 상태부터 보고 고르는 타입이야."
       ],
       match: "케로로",
+      clash: null,
       share: "난 푸루루. 다친 사람부터 챙기고 보는 타입"
     },
     {
@@ -410,6 +432,7 @@ const SPEC = {
         "팀플에선 앞에 잘 안 나서고, 기술과 뒷작업을 혼자 다 해."
       ],
       match: "쿠루루",
+      clash: null,
       share: "난 토로로. 우쭐한 순간을 제일 잘 무너뜨려"
     },
     {
@@ -424,6 +447,7 @@ const SPEC = {
         "생일에도, 밤에도, 티 내지 않고 한쪽을 지켜 보는 타입이야."
       ],
       match: "도로로",
+      clash: null,
       share: "난 조루루. 할 말은 짧고 거리는 조금 있어"
     },
     {
@@ -438,6 +462,7 @@ const SPEC = {
         "앞에 잘 안 나서고, 뒤에서 판을 읽는 쪽이야."
       ],
       match: "토로로",
+      clash: null,
       share: "난 메케케. 앞에 보이는 게 다는 아니야"
     },
     {
@@ -452,6 +477,7 @@ const SPEC = {
         "타루루랑 같이 다니며 말썽 피우는 쪽이고, 파티면 분위기를 먼저 챙겨."
       ],
       match: "타루루",
+      clash: null,
       share: "난 카라라. 금사빠에 말괄량, 따라 하기 장인"
     },
     {
@@ -466,6 +492,7 @@ const SPEC = {
         "심령, 미확인 생물, 밤의 기척에 누구보다 먼저 반응이 와."
       ],
       match: "히나타 후유키(강우주)",
+      clash: null,
       share: "난 리사. 나타날 땐 이미 근처야"
     },
     {
@@ -480,6 +507,7 @@ const SPEC = {
         "사는 건 쪼들려도, 싸구려 간식에도 \"최고다!\"가 나오고, 분위기 메이커를 자처해."
       ],
       match: "라비",
+      clash: null,
       share: "난 556. 하하하 해도 정의감은 안 놓쳐"
     },
     {
@@ -494,6 +522,7 @@ const SPEC = {
         "아르바이트로 가정을 챙기고, 늦은 사람이 있으면 사고부터 걱정해."
       ],
       match: "556",
+      clash: null,
       share: "난 라비. 사고는 오빠, 수습은 나"
     }
   ]
@@ -585,6 +614,25 @@ function run() {
     character.traits.forEach(function (trait) {
       if (!trait) fail("empty trait for " + character.key);
     });
+    if (!Object.prototype.hasOwnProperty.call(character, "clash")) {
+      fail("missing clash for " + character.key);
+    }
+    if (character.clash == null) {
+      if (Object.prototype.hasOwnProperty.call(character, "clashReason")) {
+        fail(character.key + " has a clash reason without a clash");
+      }
+    } else {
+      if (character.clash === character.match || character.clash === character.display) {
+        fail(character.key + " clash collides with match or self");
+      }
+      const named = data.characters.some(function (other) {
+        return other.display === character.clash;
+      });
+      if (!named) fail(character.key + " clash is not a quiz display name");
+      const reason = character.clashReason;
+      const reasonLength = typeof reason === "string" ? Array.from(reason).length : 0;
+      if (reasonLength < 1 || reasonLength > 20) fail(character.key + " clash reason length");
+    }
     const url = "https://namu.wiki/w/" + encodeURIComponent(character.doc);
     if (url !== "https://namu.wiki/w/" + encodeURIComponent(character.doc)) fail("bad namu url");
     if (character.doc.indexOf(" ") !== -1 && url.indexOf("%20") === -1) {
@@ -701,6 +749,8 @@ function run() {
     "결과 보기",
     "이런 점이 닮았어",
     "잘 맞는 캐릭터",
+    "안 맞는 캐릭터",
+    ': "없음"',
     "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.",
     "이 결과, 너랑 맞는 것 같아?",
     "완전 나야",
