@@ -13,9 +13,15 @@
 <meta property="og:url" content="https://nadoha.github.io/keroro_rancha/test/">
 <meta property="og:title" content="나와 어울리는 케로로 캐릭터는?">
 <meta property="og:description" content="질문 10개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
+<meta property="og:image:width" content="624">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="개구리 중사 케로로">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나와 어울리는 케로로 캐릭터는?">
 <meta name="twitter:description" content="질문 10개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.">
+<meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
+<meta name="twitter:image:alt" content="개구리 중사 케로로">
 <link rel="canonical" href="https://nadoha.github.io/keroro_rancha/test/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='40' rx='22' ry='16' fill='%238ed84f' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23fffdf8' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='44' cy='22' r='8' fill='%23fffdf8' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%2317311c'/%3E%3Ccircle cx='46' cy='22' r='3' fill='%2317311c'/%3E%3C/svg%3E">
 <style>
@@ -82,19 +88,28 @@
 
   .card { padding: 18px 16px 16px; }
 
-  .frog {
-    width: 128px;
-    height: auto;
-    display: block;
-    margin: 2px auto 2px;
-    animation: bob 2.8s ease-in-out infinite;
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
 
-  .result .frog { width: 84px; }
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 3px solid var(--line);
+    box-shadow: 0 7px 0 var(--line);
+    background: #fff;
+  }
 
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+  .cover-sm {
+    width: 76px;
+    margin: 2px auto 0;
+    border-radius: 14px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--line);
   }
 
   h1 {
@@ -1561,10 +1576,15 @@ function el(tag, attrs) {
   return node;
 }
 
-function frog() {
-  var holder = el("div");
-  holder.innerHTML = '<svg class="frog" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="86" rx="62" ry="48" fill="#8ed84f" stroke="#17311c" stroke-width="4"/><ellipse cx="80" cy="98" rx="36" ry="28" fill="#ffe56a" stroke="#17311c" stroke-width="3"/><ellipse cx="46" cy="40" rx="24" ry="22" fill="#fffdf8" stroke="#17311c" stroke-width="4"/><ellipse cx="114" cy="40" rx="24" ry="22" fill="#fffdf8" stroke="#17311c" stroke-width="4"/><circle cx="50" cy="42" r="8" fill="#17311c"/><circle cx="118" cy="42" r="8" fill="#17311c"/><circle cx="53" cy="39" r="3" fill="#fff"/><circle cx="121" cy="39" r="3" fill="#fff"/><ellipse cx="68" cy="96" rx="3.2" ry="4" fill="#17311c"/><ellipse cx="92" cy="96" rx="3.2" ry="4" fill="#17311c"/><path d="M66 112c6 8 22 8 28 0" fill="none" stroke="#17311c" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="42" cy="104" rx="8" ry="5" fill="#ff9bb3"/><ellipse cx="118" cy="104" rx="8" ry="5" fill="#ff9bb3"/></svg>';
-  return holder.firstChild;
+function coverImage(small) {
+  return el("img", {
+    class: small ? "cover cover-sm" : "cover",
+    src: "cover.webp",
+    alt: "개구리 중사 케로로",
+    width: "624",
+    height: "900",
+    decoding: "async"
+  });
 }
 
 function ieya(name) {
@@ -1652,8 +1672,9 @@ var state = {
 
 function renderIntro() {
   document.title = PAGE_TITLE;
-  var card = el("section", { class: "card intro" });
-  card.appendChild(frog());
+  var wrap = el("div", { class: "intro" });
+  wrap.appendChild(coverImage(false));
+  var card = el("section", { class: "card" });
   var heading = el("h1");
   var mark = el("span", { class: "mark" });
   mark.textContent = "케로로 캐릭터";
@@ -1671,8 +1692,9 @@ function renderIntro() {
   card.appendChild(heading);
   card.appendChild(lead);
   card.appendChild(start);
+  wrap.appendChild(card);
   document.getElementById("screen").dataset.screen = "intro";
-  mount(card);
+  mount(wrap);
 }
 
 function renderQuestion() {
@@ -1747,7 +1769,7 @@ function renderQuestion() {
 
 function resultBody(character, revisit) {
   var card = el("article", { class: "card result" });
-  card.appendChild(frog());
+  card.appendChild(coverImage(true));
   if (!revisit) {
     var heading = el("h1");
     var kicker = el("span", { class: "kicker" });

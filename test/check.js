@@ -511,6 +511,9 @@ function referenceWinner(quiz, choices) {
 function run() {
   const htmlPath = path.join(__dirname, "index.html");
   const html = fs.readFileSync(htmlPath, "utf8");
+  const coverPath = path.join(__dirname, "cover.webp");
+  const coverSize = fs.statSync(coverPath).size;
+  if (coverSize < 80000 || coverSize > 220000) fail("cover.webp size " + coverSize);
   const match = html.match(/<script type="application\/json" id="quiz-data">([\s\S]*?)<\/script>/);
   if (!match) fail("quiz-data block missing");
   const data = JSON.parse(match[1]);
@@ -632,6 +635,9 @@ function run() {
     "navigator.share",
     "clipboard",
     "https://nadoha.github.io/keroro_rancha/test/",
+    "https://nadoha.github.io/keroro_rancha/test/cover.webp",
+    'alt: "개구리 중사 케로로"',
+    'src: "cover.webp"',
     "https://namu.wiki/w/",
     "이미 정해진 운명이야",
     "너랑 어울리는 캐릭터는 이미 ",
