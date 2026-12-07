@@ -7,19 +7,19 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#d7f5a4">
 <title>나와 어울리는 케로로 캐릭터는?</title>
-<meta name="description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.">
+<meta name="description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://nadoha.github.io/keroro_rancha/test/">
 <meta property="og:title" content="나와 어울리는 케로로 캐릭터는?">
-<meta property="og:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.">
+<meta property="og:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta property="og:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
 <meta property="og:image:width" content="624">
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="개구리 중사 케로로">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나와 어울리는 케로로 캐릭터는?">
-<meta name="twitter:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.">
+<meta name="twitter:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
 <meta name="twitter:image:alt" content="개구리 중사 케로로">
 <link rel="canonical" href="https://nadoha.github.io/keroro_rancha/test/">
@@ -154,18 +154,6 @@
     margin: 0 0 18px;
     text-align: center;
     line-height: 1.65;
-  }
-
-  .caution {
-    margin: 0 0 14px;
-    padding: 12px 14px;
-    text-align: center;
-    font-weight: 800;
-    line-height: 1.5;
-    color: var(--ink);
-    background: var(--sun);
-    border: 2.5px solid var(--line);
-    border-radius: 16px;
   }
 
   .progress {
@@ -405,6 +393,10 @@
     line-height: 1.5;
   }
 
+  .btn-retake {
+    margin-top: 10px;
+  }
+
   .destiny {
     padding: 16px 16px 14px;
   }
@@ -423,8 +415,6 @@
     padding: 0 0.28em;
     box-shadow: 0 0 0 2px var(--line);
   }
-
-  .fine { margin-top: 8px; font-size: 0.92rem; }
 
   .noscript {
     max-width: 440px;
@@ -1949,9 +1939,9 @@ function copyText(value) {
 }
 
 function shareCharacter(character, revisit) {
-  var title = revisit ? "이미 정해진 운명이야" : PAGE_TITLE;
+  var title = revisit ? "지난번 결과야" : PAGE_TITLE;
   var text = revisit
-    ? "이미 정해진 운명이야. 나랑 어울리는 건 " + character.display + " nadoha.github.io/keroro_rancha/"
+    ? "지난번 결과야. 나랑 어울리는 건 " + character.display + " nadoha.github.io/keroro_rancha/"
     : character.share;
   var data = { title: title, text: text, url: TEST_URL };
   var copied = title + "\n" + text + "\n" + TEST_URL;
@@ -1988,9 +1978,7 @@ function renderIntro() {
   heading.appendChild(mark);
   heading.appendChild(document.createTextNode("는?"));
   var lead = el("p", { class: "lead" });
-  lead.textContent = "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.";
-  var caution = el("p", { class: "caution" });
-  caution.textContent = "한 번 정해진 운명은 못 바꿔. 신중하게 골라 줘.";
+  lead.textContent = "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.";
   var start = el("button", { type: "button", class: "btn btn-primary" });
   start.textContent = "시작하기";
   start.addEventListener("click", function () {
@@ -1999,7 +1987,6 @@ function renderIntro() {
   });
   card.appendChild(heading);
   card.appendChild(lead);
-  card.appendChild(caution);
   card.appendChild(start);
   wrap.appendChild(card);
   document.getElementById("screen").dataset.screen = "intro";
@@ -2170,6 +2157,7 @@ function renderFit(character, revisit) {
     var share = shareButton(character, revisit);
     share.textContent = "공유하기";
     card.appendChild(share);
+    card.appendChild(retakeButton());
     return card;
   }
   var heading = el("h2");
@@ -2186,7 +2174,25 @@ function renderFit(character, revisit) {
   });
   card.appendChild(heading);
   card.appendChild(choices);
+  card.appendChild(retakeButton());
   return card;
+}
+
+function retake() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(FIT_KEY);
+  } catch (e) {}
+  state.index = 0;
+  state.answers = new Array(quiz.questions.length).fill(null);
+  renderQuestion();
+}
+
+function retakeButton() {
+  var button = el("button", { type: "button", class: "btn btn-ghost btn-retake" });
+  button.textContent = "다시 하기";
+  button.addEventListener("click", retake);
+  return button;
 }
 
 function renderResult(character, revisit) {
@@ -2198,18 +2204,15 @@ function renderResult(character, revisit) {
   if (revisit) {
     var banner = el("section", { class: "destiny" });
     var heading = el("h1");
-    heading.textContent = "이미 정해진 운명이야";
+    heading.textContent = "지난번 결과야";
     var body = el("p");
     var strong = el("strong");
     strong.textContent = character.display;
-    body.appendChild(document.createTextNode("너랑 어울리는 캐릭터는 이미 "));
+    body.appendChild(document.createTextNode("너랑 어울리는 캐릭터는 "));
     body.appendChild(strong);
-    body.appendChild(document.createTextNode(ieya(character.display) + ". 운명은 한 번 정해지면 안 바뀌어."));
-    var fine = el("p", { class: "fine" });
-    fine.textContent = "다시 뽑을 수는 없어. 그게 이 테스트의 규칙이야.";
+    body.appendChild(document.createTextNode(ieya(character.display) + "."));
     banner.appendChild(heading);
     banner.appendChild(body);
-    banner.appendChild(fine);
     root.appendChild(banner);
   }
   root.appendChild(resultBody(character, revisit));
