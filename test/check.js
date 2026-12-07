@@ -738,11 +738,9 @@ function run() {
     'class: "portrait"',
     "portrait-fallback",
     "https://namu.wiki/w/",
-    "이미 정해진 운명이야",
-    "너랑 어울리는 캐릭터는 이미 ",
-    "운명은 한 번 정해지면 안 바뀌어.",
-    "다시 뽑을 수는 없어. 그게 이 테스트의 규칙이야.",
-    "이미 정해진 운명이야. 나랑 어울리는 건 ",
+    "지난번 결과야",
+    "너랑 어울리는 캐릭터는 ",
+    "지난번 결과야. 나랑 어울리는 건 ",
     "nadoha.github.io/keroro_rancha/",
     "나무위키에서 보기",
     "공유하기",
@@ -751,7 +749,7 @@ function run() {
     "잘 맞는 캐릭터",
     "안 맞는 캐릭터",
     ': "없음"',
-    "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 한 번 나온 결과는 운명이라서, 다시 들어와도 안 바뀌어.",
+    "질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.",
     "이 결과, 너랑 맞는 것 같아?",
     "완전 나야",
     "음… 좀 아닌데?",
@@ -763,7 +761,7 @@ function run() {
     '"결과 보기" : "다음"',
     'textContent = "이전"',
     'textContent = "시작하기"',
-    "한 번 정해진 운명은 못 바꿔. 신중하게 골라 줘."
+    'textContent = "다시 하기"'
   ];
   snippets.forEach(function (snippet) {
     if (html.indexOf(snippet) === -1) fail("missing snippet: " + snippet);
@@ -776,6 +774,17 @@ function run() {
   if (namuAt < 0 || askAt < 0 || shareAt < 0 || !(namuAt < askAt && askAt < shareAt)) {
     fail("share button should sit under the fit prompt");
   }
+  const retakeAt = html.indexOf('textContent = "다시 하기"');
+  if (retakeAt < 0 || !(shareAt < retakeAt)) fail("retake button should sit under the share button");
+  [
+    "이미 정해진 운명이야",
+    "운명은 한 번 정해지면 안 바뀌어.",
+    "다시 뽑을 수는 없어. 그게 이 테스트의 규칙이야.",
+    "한 번 정해진 운명은 못 바꿔. 신중하게 골라 줘.",
+    "다시 들어와도 안 바뀌어"
+  ].forEach(function (locked) {
+    if (html.indexOf(locked) !== -1) fail("locked-destiny copy remains: " + locked);
+  });
   if (/<script[^>]+src=/i.test(html)) fail("external script");
   if (/googletagmanager|google-analytics|gtag\(|facebook\.net|fonts\.googleapis/i.test(html)) {
     fail("external tracker or font");
