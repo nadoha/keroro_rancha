@@ -762,7 +762,8 @@ function run() {
     "나와 어울리는 케로로 캐릭터는?",
     '"결과 보기" : "다음"',
     'textContent = "이전"',
-    'textContent = "시작하기"'
+    'textContent = "시작하기"',
+    "한 번 정해진 운명은 못 바꿔. 신중하게 골라 줘."
   ];
   snippets.forEach(function (snippet) {
     if (html.indexOf(snippet) === -1) fail("missing snippet: " + snippet);
