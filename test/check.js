@@ -158,6 +158,7 @@ const SPEC = {
   characters: [
     {
       key: "케로로",
+      image: "img/keroro.webp",
       doc: "케로로",
       display: "케로로",
       line: "침략은 내일의 나 담당이고, 오늘은 건프라야.",
@@ -171,6 +172,7 @@ const SPEC = {
     },
     {
       key: "타마마",
+      image: "img/tamama.webp",
       doc: "타마마",
       display: "타마마",
       line: "평소엔 맑은데, 열받는 순간 아무도 못 말려.",
@@ -184,6 +186,7 @@ const SPEC = {
     },
     {
       key: "기로로",
+      image: "img/giroro.webp",
       doc: "기로로",
       display: "기로로",
       line: "일은 철저하게, 마음은 절대 먼저 안 말해.",
@@ -197,6 +200,7 @@ const SPEC = {
     },
     {
       key: "쿠루루",
+      image: "img/kururu.webp",
       doc: "쿠루루(개구리 중사 케로로)",
       display: "쿠루루",
       line: "머리가 좋은데, 그 머리를 꼭 올바른 곳에만 쓰진 않아.",
@@ -210,6 +214,7 @@ const SPEC = {
     },
     {
       key: "도로로",
+      image: "img/dororo.webp",
       doc: "도로로",
       display: "도로로",
       line: "제일 강한데, 제일 평화를 원해. 존재감만 조금 아쉬워.",
@@ -223,6 +228,7 @@ const SPEC = {
     },
     {
       key: "앙골 모아",
+      image: "img/angol.webp",
       doc: "앙골 모아",
       display: "앙골 모아",
       line: "지구를 부수러 왔다가, 낮잠 한 번에 일정이 꼬여 버린 사람이야.",
@@ -236,6 +242,7 @@ const SPEC = {
     },
     {
       key: "히나타 후유키",
+      image: "img/fuyuki.webp",
       doc: "히나타 후유키",
       display: "히나타 후유키(강우주)",
       line: "운동은 질색이지만, 이상한 이야기엔 눈이 반짝여.",
@@ -249,6 +256,7 @@ const SPEC = {
     },
     {
       key: "히나타 나츠미",
+      image: "img/natsumi.webp",
       doc: "히나타 나츠미",
       display: "히나타 나츠미(강한별)",
       line: "집안일이든 운동이든 다 되는데, 수상한 건 절대 안 넘어가.",
@@ -262,6 +270,7 @@ const SPEC = {
     },
     {
       key: "히나타 아키",
+      image: "img/aki.webp",
       doc: "히나타 아키",
       display: "히나타 아키(홍미나)",
       line: "상냥한 만화 편집자인데, 일과 교육 앞에선 의외로 칼이야.",
@@ -275,6 +284,7 @@ const SPEC = {
     },
     {
       key: "히나타 아키나",
+      image: "img/akina.webp",
       doc: "히나타 아키나",
       display: "히나타 아키나",
       line: "집안의 최고 어른. 케로로가 장군님이라고 부르는 그 사람이야.",
@@ -288,6 +298,7 @@ const SPEC = {
     },
     {
       key: "니시자와 모모카",
+      image: "img/momoka.webp",
       doc: "니시자와 모모카",
       display: "니시자와 모모카(유나라)",
       line: "겉은 얌전한데, 좋아하는 사람 앞에선 성격이 확 바뀌어.",
@@ -301,6 +312,7 @@ const SPEC = {
     },
     {
       key: "호조 무츠미",
+      image: "img/mutsumi.webp",
       doc: "호조 무츠미",
       display: "호조 무츠미(사빈)",
       line: "신비한 분위기인 선배. 라디오 할 땐 623이야.",
@@ -314,6 +326,7 @@ const SPEC = {
     },
     {
       key: "아즈마야 코유키",
+      image: "img/koyuki.webp",
       doc: "아즈마야 코유키",
       display: "아즈마야 코유키(권설화)",
       line: "어디서 왔는지는 비밀이고, 지키는 일은 조용히 해.",
@@ -327,6 +340,7 @@ const SPEC = {
     },
     {
       key: "가루루",
+      image: "img/garuru.webp",
       doc: "가루루",
       display: "가루루",
       line: "완벽한 형님. 일정표는 내가 쥐고, 대충은 안 통해.",
@@ -340,6 +354,7 @@ const SPEC = {
     },
     {
       key: "타루루",
+      image: "img/taruru.webp",
       doc: "타루루",
       display: "타루루",
       line: "사부님 말은 잘 듣는데, 그 바람에 험담도 잘하게 됐어.",
@@ -353,6 +368,7 @@ const SPEC = {
     },
     {
       key: "푸루루",
+      image: "img/pururu.webp",
       doc: "푸루루",
       display: "푸루루",
       line: "다친 사람부터 챙기고, 그다음에 내 얘기를 해.",
@@ -366,6 +382,7 @@ const SPEC = {
     },
     {
       key: "토로로",
+      image: "img/tororo.webp",
       doc: "토로로(개구리 중사 케로로)",
       display: "토로로",
       line: "상대가 우쭐할 때, 한순간에 나락으로 떨어트리는 게 재밌어.",
@@ -379,6 +396,7 @@ const SPEC = {
     },
     {
       key: "조루루",
+      image: "img/zoruru.webp",
       doc: "조루루",
       display: "조루루",
       line: "침략보다, 다시 만나고 싶었던 그 한 사람이 먼저야.",
@@ -392,6 +410,7 @@ const SPEC = {
     },
     {
       key: "메케케",
+      image: "img/mekeke.webp",
       doc: "메케케",
       display: "메케케",
       line: "앞에 보이는 건 꼭두각시고, 진짜 나는 안쪽에 있어.",
@@ -405,6 +424,7 @@ const SPEC = {
     },
     {
       key: "카라라",
+      image: "img/karara.webp",
       doc: "카라라",
       display: "카라라",
       line: "케론별의 말괄량. 한 번 보면 따라 하고, 한 번 좋아하면 바로 말해.",
@@ -418,6 +438,7 @@ const SPEC = {
     },
     {
       key: "알리사 서전크로스",
+      image: "img/alisa.webp",
       doc: "알리사 서전크로스",
       display: "알리사 서전크로스(리사)",
       line: "어둠 속에서 사냥하는 사람인데, 좋아하는 마음만은 진심이야.",
@@ -431,6 +452,7 @@ const SPEC = {
     },
     {
       key: "556",
+      image: "img/556.webp",
       doc: "556(개구리 중사 케로로)",
       display: "556",
       line: "하하하만 나와도, 정의감이랑 소중한 사람은 안 놓쳐.",
@@ -444,6 +466,7 @@ const SPEC = {
     },
     {
       key: "라비",
+      image: "img/ravi.webp",
       doc: "라비(개구리 중사 케로로)",
       display: "라비",
       line: "오빠가 사고 치면 내가 사과하고, 가정은 내가 굴려.",
@@ -531,6 +554,13 @@ function run() {
     if (!character.doc || !character.key || !character.display || !character.line || !character.share || !character.match) {
       fail("incomplete card for " + character.key);
     }
+    if (!/^img\/[a-z0-9]+\.webp$/.test(character.image || "")) {
+      fail("bad image path for " + character.key);
+    }
+    const imagePath = path.join(__dirname, character.image);
+    if (!fs.existsSync(imagePath)) fail("missing " + character.image);
+    const imageSize = fs.statSync(imagePath).size;
+    if (imageSize < 2000 || imageSize > 80000) fail(character.image + " size " + imageSize);
     if (!Array.isArray(character.traits) || character.traits.length !== 3) {
       fail("traits for " + character.key);
     }
@@ -638,6 +668,8 @@ function run() {
     "https://nadoha.github.io/keroro_rancha/test/cover.webp",
     'alt: "개구리 중사 케로로"',
     'src: "cover.webp"',
+    'class: "portrait"',
+    "portrait-fallback",
     "https://namu.wiki/w/",
     "이미 정해진 운명이야",
     "너랑 어울리는 캐릭터는 이미 ",
@@ -660,6 +692,7 @@ function run() {
     if (html.indexOf(snippet) === -1) fail("missing snippet: " + snippet);
   });
   if (html.indexOf("keroro_rancha_destiny") !== -1) fail("page uses the old destiny key");
+  if (html.indexOf("i.namu.wiki") !== -1) fail("hotlinked namu image");
   if (/<script[^>]+src=/i.test(html)) fail("external script");
   if (/googletagmanager|google-analytics|gtag\(|facebook\.net|fonts\.googleapis/i.test(html)) {
     fail("external tracker or font");
