@@ -6,19 +6,19 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFDF7">
-<title>나와 어울리는 케로로 캐릭터는? 2탄</title>
+<title>나와 어울리는 케로로 캐릭터는? 리메이크</title>
 <meta name="description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://nadoha.github.io/keroro_rancha/test2/">
-<meta property="og:title" content="나와 어울리는 케로로 캐릭터는? 2탄">
+<meta property="og:title" content="나와 어울리는 케로로 캐릭터는? 리메이크">
 <meta property="og:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta property="og:image" content="https://nadoha.github.io/keroro_rancha/test2/cover.webp">
 <meta property="og:image:width" content="624">
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="개구리 중사 케로로">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="나와 어울리는 케로로 캐릭터는? 2탄">
+<meta name="twitter:title" content="나와 어울리는 케로로 캐릭터는? 리메이크">
 <meta name="twitter:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/test2/cover.webp">
 <meta name="twitter:image:alt" content="개구리 중사 케로로">
@@ -1801,7 +1801,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offse
 var TEST_URL = "https://nadoha.github.io/keroro_rancha/test2/";
 var STORAGE_KEY = "keroro_rancha_match2";
 var FIT_KEY = "keroro_rancha_fit2";
-var PAGE_TITLE = "나와 어울리는 케로로 캐릭터는? 2탄";
+var PAGE_TITLE = "나와 어울리는 케로로 캐릭터는? 리메이크";
 
 /* BEGIN_PICK */
 function pickWinner(quiz, choices) {
@@ -2032,7 +2032,7 @@ function renderIntro() {
   document.title = PAGE_TITLE;
   var wrap = el("div", { class: "intro" });
   var card = el("section", { class: "card" });
-  card.appendChild(windowBar("KERON_OS :: 대원판별기_2탄.exe"));
+  card.appendChild(windowBar("KERON_OS :: 대원판별기_리메이크.exe"));
   var cover = coverImage();
   cover.style.marginBottom = "14px";
   card.appendChild(cover);
@@ -2154,7 +2154,7 @@ function resultCard(character) {
   var face = portrait(character);
   face.style.setProperty("--tint", character.color);
   var line = el("p", { class: "line" }); line.textContent = character.line;
-  var tag = el("p", { class: "handle" }); tag.textContent = "@463simroro 케로로 테스트 2탄";
+  var tag = el("p", { class: "handle" }); tag.textContent = "@463simroro 케로로 테스트 리메이크";
   card.appendChild(nick); card.appendChild(name); card.appendChild(face); card.appendChild(tag); card.appendChild(line);
   character.stats.forEach(function (stat, i) {
     var row = el("div", { class: "stat" });
