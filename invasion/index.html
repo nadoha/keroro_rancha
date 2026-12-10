@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFDF7">
+<title>퍼렁별 침략 작전 성공률 테스트</title>
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="돌발 상황 12개를 해결해 봐. 네가 지휘관이라면 침략 성공률은 몇 %?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://nadoha.github.io/keroro_rancha/invasion/">
+<meta property="og:title" content="퍼렁별 침략 작전 성공률 테스트">
+<meta property="og:description" content="돌발 상황 12개를 해결해 봐. 네가 지휘관이라면 침략 성공률은 몇 %?">
+<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/invasion/cover.jpg">
+<meta property="og:image:width" content="840">
+<meta property="og:image:height" content="1188">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/invasion/cover.jpg">
+<style>
+:root{--ink:#111;--ivory:#FFFDF7;--green:#8CE000;--yellow:#FFD400;--navy:#233A8B;--red:#E8412C;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ivory)}
+body{margin:0;min-height:100dvh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5;word-break:keep-all;
+ background-color:var(--ivory);background-image:linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,58,139,.09) 1px,transparent 1px);background-size:22px 22px}
+button,a{font-family:inherit}
+.shell{width:min(100%,440px);margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+#screen{width:100%;margin:auto 0;display:flex;flex-direction:column;gap:18px}
+.card,.destiny,.noscript{background:#fff;border:2.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink)}
+.card{padding:0 14px 16px}
+.destiny,.noscript{padding:12px 14px;background:var(--yellow)}
+.destiny h1{margin:0;font-size:1.1rem;text-align:left}.destiny p{margin:2px 0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:0 -14px 14px;padding:7px 10px;border-bottom:2.5px solid var(--ink);background:var(--green);font:800 .74rem var(--mono);letter-spacing:.04em;border-radius:3px 3px 0 0}
+.bar.navy{background:var(--navy);color:#fff}.bar.red{background:var(--red);color:#fff}
+.bar i{font-style:normal;display:flex;gap:4px}
+.bar i b{display:grid;place-items:center;width:17px;height:17px;border:2px solid var(--ink);background:var(--ivory);color:var(--ink);font-size:.7rem;line-height:1}
+.cover{display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink)}
+h1{margin:0 0 10px;font-size:1.7rem;line-height:1.3;letter-spacing:-.03em;text-align:center;font-weight:900}
+.mark{background:linear-gradient(transparent 58%,var(--green) 58%)}
+.lead{margin:0 0 14px;text-align:center;font-size:.95rem}
+.btn,.answer{width:100%;border:2.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{min-height:52px;padding:10px 12px;font-weight:900;font-size:1.02rem;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.btn-primary{background:var(--green)}.btn-sun{background:var(--yellow)}.btn-ghost{background:var(--ivory)}.btn-navy{background:var(--navy);color:#fff}.btn-red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.answer:active,.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.build{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;margin-bottom:14px;padding:8px;border:2.5px solid var(--ink);background:var(--ivory)}
+.mech{width:74px;height:84px;display:block}
+.mech .part{fill:none;stroke:#b9b9b3;stroke-width:1.5;stroke-dasharray:3 2}
+.mech .part.on{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}
+.mech .part.new{animation:snap .35s ease-out}
+@keyframes snap{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.step{margin:0;font:800 .78rem var(--mono);display:flex;justify-content:space-between;gap:6px}
+.stars{display:grid;grid-template-columns:repeat(12,1fr);margin-top:6px;font-size:1.12rem;line-height:1;text-align:center}
+.stars span{color:#d9d9d2}
+.stars span.on{color:var(--yellow);-webkit-text-stroke:1.2px var(--ink)}
+.question{font-size:1.2rem;text-align:left;white-space:pre-line;margin:0 0 14px;line-height:1.45}
+.answers{display:flex;flex-direction:column;gap:11px}
+.answer{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start;text-align:left;padding:11px 11px;font-size:.95rem;line-height:1.45}
+.answer b{display:grid;place-items:center;width:26px;height:26px;border:2px solid var(--ink);background:var(--yellow);font:900 .82rem var(--mono)}
+.answer[aria-pressed="true"]{background:var(--green);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.answer[aria-pressed="true"] b{background:var(--ink);color:#fff}
+.nav{display:grid;grid-template-columns:.7fr 1.3fr;gap:12px;margin-top:18px}
+.nick{margin:0;text-align:center;font-weight:800;font-size:1rem}
+.name{margin:2px 0 12px;font-size:2rem}
+.portrait-frame,.portrait-fallback{margin:0 0 14px;border:2.5px solid var(--ink);background:var(--tint,#8CE000);background-image:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2.5px);background-size:14px 14px}
+.portrait{display:block;width:100%;height:230px;object-fit:contain}
+.portrait-fallback{height:160px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.line{margin:0 0 14px;text-align:center;font-weight:700}
+.stat{display:grid;grid-template-columns:92px 1fr 46px;gap:8px;align-items:center;margin-bottom:8px;font-weight:800;font-size:.86rem}
+.stat .gauge{height:18px;border:2.5px solid var(--ink);background:var(--ivory)}
+.stat .gauge span{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--c) 0 9px,var(--ink) 9px 11px)}
+.stat em{font:900 .86rem var(--mono);text-align:right}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.mate{border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px;background:var(--yellow);text-align:center}
+.mate.bad{background:var(--red);color:#fff}
+.mate span{display:block;font-size:.7rem;font-weight:800}
+.mate strong{display:block;margin:4px 0 2px;font-size:.98rem;line-height:1.3}
+.mate small{display:block;font-size:.74rem;line-height:1.35}
+.quote{position:relative;border:2.5px solid var(--ink);background:var(--navy);color:#fff;padding:12px;font-weight:900;text-align:center;font-size:1.02rem}
+.quote::before{content:"";position:absolute;left:28px;top:-10px;width:14px;height:14px;background:var(--navy);border-left:2.5px solid var(--ink);border-top:2.5px solid var(--ink);transform:rotate(45deg)}
+.traits-title{margin:0 0 8px;font-size:1rem}
+.traits{margin:0 0 16px;padding:0;list-style:none;font-size:.92rem}
+.traits li{display:grid;grid-template-columns:18px 1fr;margin-bottom:7px}
+.traits li::before{content:"★";color:var(--navy)}
+.fit h2{margin:0 0 12px;font-size:1.05rem;text-align:center}
+.fit-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fit-reaction,.fit-share{margin:0 0 8px;text-align:center;font-weight:800}
+.fit .btn+.btn{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:9}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.mech .part.new{animation:none}.toast{transition:none}}
+
+.gauge-label{display:flex;justify-content:space-between;margin:0 0 6px;font:900 .9rem var(--mono)}
+.meter{height:22px;border:2.5px solid var(--ink);background:var(--ivory);margin-bottom:14px}
+.meter span{display:block;height:100%;transition:width .6s ease;background:repeating-linear-gradient(90deg,var(--green) 0 9px,var(--ink) 9px 11px)}
+.react{margin:14px 0 0;padding:10px 12px;border:2.5px solid var(--ink);background:var(--yellow);font-weight:800;text-align:center}
+.react.down{background:var(--red);color:#fff}
+.react b{display:block;font:900 1.15rem var(--mono)}
+.btn-more{margin-top:16px}
+.answer:disabled{cursor:default;opacity:.4;color:var(--ink)}
+.answer[aria-pressed="true"]:disabled{opacity:1}
+.rate{display:block;margin:0 0 12px;text-align:center;font:900 3.6rem/1.1 var(--mono)}
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.found{margin:14px 0 0;text-align:center;font-weight:800}
+.card.result .line{margin:14px 0 0}
+#shot-view{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:rgba(17,17,17,.92)}
+#shot-view p{margin:0;color:#fff;font-weight:800}
+#shot-view img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+#shot-view .btn{max-width:408px;flex:none}
+</style>
+</head>
+<body>
+<main class="shell"><div id="screen"></div></main>
+<script type="application/json" id="data">
+{
+ "start": 40,
+ "questions": [
+  {"q":"작전 회의 시작. 소대장인 너의 첫마디는?","a":[
+    ["오늘은 진짜다. 계획서 120쪽 돌려.",-8,"","아무도 1쪽을 안 넘겼다."],
+    ["회의 전에 과자부터 뜯자.",8,"e","배부른 소대원들의 사기가 올랐다."],
+    ["회의는 됐고 일단 쏘자.",-6,"b","회의실 천장이 날아갔다."]]},
+  {"q":"작전 자금이 들어왔다. 근데 신상 건프라도 떴다.","a":[
+    ["건프라 회사를 통째로 점령한다.",6,"b","회사는 점령. 공장은 불탔다."],
+    ["건프라도 전력이다. 지른다.",-14,"","자금 0원. 건프라는 멋지다."],
+    ["통장째 쿠루루한테 맡긴다.",10,"","수수료 40%. 그래도 일은 된다."]]},
+  {"q":"한별이에게 비밀기지를 들켰다!","a":[
+    ["청소 당번 한 달로 입을 막는다.",8,"","굴욕적이지만 기지는 지켰다."],
+    ["기억 지우는 총을 쏜다.",-12,"","빗나가서 네 기억이 지워졌다."],
+    ["증거 인멸. 기지째 자폭.",-10,"b","집까지 날아갔다. 한별이가 화났다."]]},
+  {"q":"우주가 같이 UFO 특집 방송을 보자고 한다.","a":[
+    ["침략 중이라 바쁘다고 거절한다.",-6,"","우주가 삐져서 기지 전기를 껐다."],
+    ["방송국을 점령해서 직접 출연한다.",12,"b","전국에 얼굴이 팔렸다. 시청률은 대박."],
+    ["팝콘 들고 옆에 앉는다.",6,"e","보고서에는 '정보 수집'이라고 썼다."]]},
+  {"q":"기로로가 군고구마를 굽다 말고 작전에 반대한다.","a":[
+    ["고구마 굽는 실력을 칭찬한다.",12,"","기로로가 말없이 총을 닦기 시작했다."],
+    ["고구마밭째 태워버린다.",-14,"b","기로로가 적이 됐다."],
+    ["일단 하나 얻어먹는다.",0,"e","퍼렁별 고구마, 위험할 정도로 맛있다."]]},
+  {"q":"쿠루루가 수상한 신무기를 내밀었다.","a":[
+    ["설명서부터 정독한다.",-6,"","설명서가 800쪽. 하루가 갔다."],
+    ["타마마한테 먼저 시험해 본다.",12,"","타마마가 콩알만 해졌다. 성능 확인."],
+    ["묻지 말고 최대 출력.",6,"b","달 한쪽이 깎였다."]]},
+  {"q":"아차, 도로로를 또 빼먹고 작전을 시작했다.","a":[
+    ["더 시끄럽게 부수면 알아서 오겠지.",-4,"b","오긴 왔는데 울면서 왔다."],
+    ["지금이라도 달려가서 부른다.",12,"","도로로가 감동해서 세 구역을 점령했다."],
+    ["처음부터 없었던 척한다.",-10,"","도로로가 퍼렁별 편에 섰다."]]},
+  {"q":"작전 이동 중, 편의점 1+1 행사를 발견했다.","a":[
+    ["못 본 척 지나간다.",8,"","눈물이 났지만 작전은 순조롭다."],
+    ["작전 멈추고 쓸어 담는다.",-8,"e","'보급품 확보'라고 우겼다."],
+    ["편의점부터 점령한다.",4,"b","점장은 됐는데 야간 근무다."]]},
+  {"q":"타마마: \"중사님, 저랑 모아 중에 누가 더 좋아요?\"","a":[
+    ["\"작전이 제일 좋아.\"",-8,"","타마마 임팩트가 기지를 뚫었다."],
+    ["\"싸워서 이긴 쪽.\"",4,"b","싸움 구경하던 지구 방위대가 도망갔다."],
+    ["\"둘 다 우리 소대에 꼭 필요해.\"",6,"","둘 다 불만이지만 폭발은 없었다."]]},
+  {"q":"퍼렁별에 장마가 왔다.","a":[
+    ["따뜻한 방에서 귤 까먹으며 만화책.",-8,"e","귤 한 박스가 사라졌다."],
+    ["우리는 개구리다. 총공격!",12,"","습도 최고, 컨디션 최고."],
+    ["구름을 폭파해서 해를 띄운다.",-12,"b","너무 건조해서 소대 전원이 말라붙었다."]]},
+  {"q":"지구 방위대가 협상을 제안했다.","a":[
+    ["계약서에 깨알 글씨 조항을 넣는다.",12,"","아무도 안 읽고 서명했다."],
+    ["협상 테이블 밑에 폭탄을 둔다.",2,"b","협상은 끝났다. 테이블도."],
+    ["일단 대접해 주는 코스 요리를 먹는다.",-6,"e","뭘 서명했는지 기억이 안 난다."]]},
+  {"q":"드디어 케로볼이 손에 들어왔다. 마지막 선택은?","a":[
+    ["제일 큰 버튼을 누른다.",-6,"b","뭔가 아주 큰 소리가 났다."],
+    ["퍼렁별 와이파이부터 조용히 장악한다.",14,"","지구인들이 순순히 말을 듣는다."],
+    ["애니 시즌 끝날 때까지 침략 연기.",-10,"e","다음 시즌이 바로 발표됐다."]]}
+ ],
+ "endings": {
+  "moa":    {"color":"#B08CFF","name":"앙골 모아","image":"img/angol.webp","title":"멸망 엔딩","line":"어이쿠, 지구… 부숴버렸다. 말하자면, 지구파괴?","text":"정복할 땅이 안 남았다."},
+  "dororo": {"color":"#7EC8E3","name":"도로로","image":"img/dororo.webp","title":"귀화 엔딩","line":"침략? 이 아름다운 별을 왜?","text":"퍼렁별이 좋아져서 그냥 눌러앉았다."},
+  "kururu": {"color":"#FFD400","name":"쿠루루","image":"img/kururu.webp","title":"흑막 엔딩","line":"크크큭… 지구는 이제 내 거다.","text":"소대원들 다 팔아넘기고 혼자 정복 성공."},
+  "garuru": {"color":"#7B6CB5","name":"가루루","image":"img/garuru.webp","title":"엘리트 엔딩","line":"작전 종료. 이상 무.","text":"완벽하게 점령했다. 근데 재미는 없었다."},
+  "giroro": {"color":"#E8412C","name":"기로로","image":"img/giroro.webp","title":"정면돌파 엔딩","line":"다, 다음에 하면 되잖아!","text":"다 이겨놓고 한별이 앞에서 멈칫."},
+  "tamama": {"color":"#233A8B","name":"타마마","image":"img/tamama.webp","title":"하극상 엔딩","line":"이제부터 대장은 저예요!","text":"중사님 건프라 박살, 반대하면 전부 독방. 결국 아무도 없는 기지에서 혼자 엉엉."},
+  "keroro": {"color":"#8CE000","name":"케로로","image":"img/keroro.webp","title":"파산 엔딩","line":"이 건프라는 작전에 꼭 필요했어!","text":"작전 자금은 전부 건프라가 됐다."}
+ }
+}
+</script>
+<script id="logic">
+function step(rate, delta) { return Math.max(0, Math.min(100, rate + delta)); }
+function judge(rate, earth, boom, total) {
+  if (boom === total) return { key: "moa", label: "200%" };
+  if (earth >= 4) return { key: "dororo", label: "침략 포기" };
+  var key = rate >= 90 ? "kururu" : rate >= 70 ? "garuru" : rate >= 50 ? "giroro" : rate >= 20 ? "tamama" : "keroro";
+  return { key: key, label: rate + "%" };
+}
+</script>
+<script>
+var DATA = JSON.parse(document.getElementById("data").textContent);
+var TOTAL = DATA.questions.length;
+var screenEl = document.getElementById("screen");
+var state, shot, builtUpTo = 0;
+var STAGES = ["런너 뜯기", "왼발 조립", "오른발 조립", "왼다리 연결", "오른다리 연결", "허리 결합", "가슴 장갑", "왼팔 장착", "오른팔 장착", "방패 장착", "머리 합체", "안테나 부착"];
+/* 오리지널 조립 로봇: 문항 하나마다 부품 하나 */
+var PARTS = [
+  ["M22 74h13v9H18v-4z", "#E8412C"], ["M39 74h13l4 5v4H39z", "#E8412C"],
+  ["M24 56h10v18H24z", "#fff"], ["M40 56h10v18H40z", "#fff"],
+  ["M23 47h28v9H23z", "#233A8B"], ["M20 28h34l-4 19H24z", "#233A8B"],
+  ["M8 29h12v22H8z", "#fff"], ["M54 29h12v22H54z", "#fff"],
+  ["M1 36h12v22l-6 6-6-6z", "#FFD400"], ["M26 10h22v18H26z", "#fff"],
+  ["M35 2h4v8h-4z", "#E8412C"], ["M31 33h12v9H31z", "#8CE000"]
+];
+
+function windowBar(title, tone) {
+  var bar = el("div", { class: "bar" + (tone ? " " + tone : ""), "aria-hidden": "true" });
+  var name = el("span");
+  name.textContent = title;
+  var dots = el("i");
+  ["_", "□", "×"].forEach(function (mark) { var b = el("b"); b.textContent = mark; dots.appendChild(b); });
+  bar.appendChild(name);
+  bar.appendChild(dots);
+  return bar;
+}
+
+function mech(count, fresh) {
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 74 85");
+  svg.setAttribute("class", "mech");
+  svg.setAttribute("aria-hidden", "true");
+  PARTS.forEach(function (part, i) {
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", part[0]);
+    var on = i < count;
+    path.setAttribute("class", "part" + (on ? " on" : "") + (fresh && i === count - 1 ? " new" : ""));
+    if (on) path.style.fill = part[1];
+    svg.appendChild(path);
+  });
+  return svg;
+}
+
+function buildPanel(done) {
+  var box = el("div", { class: "build" });
+  box.appendChild(mech(done, done > builtUpTo));
+  builtUpTo = done;
+  var right = el("div");
+  var step = el("p", { class: "step" });
+  step.appendChild(el("span", {}, done ? STAGES[done - 1] + " 완료" : "조립 대기"));
+  step.appendChild(el("span", {}, (state.i + 1) + "/" + TOTAL));
+  var stars = el("div", { class: "stars", "aria-hidden": "true" });
+  for (var i = 0; i < TOTAL; i++) stars.appendChild(el("span", i < done ? { class: "on" } : {}, "\u2605"));
+  right.appendChild(step);
+  right.appendChild(stars);
+  box.appendChild(right);
+  return box;
+}
+
+function el(tag, attrs, text) {
+  var node = document.createElement(tag);
+  for (var k in attrs || {}) node.setAttribute(k, attrs[k]);
+  if (text != null) node.textContent = text;
+  return node;
+}
+function button(cls, text, fn) {
+  var b = el("button", { type: "button", class: cls }, text);
+  b.addEventListener("click", fn);
+  return b;
+}
+function show(node) { screenEl.textContent = ""; screenEl.appendChild(node); window.scrollTo(0, 0); }
+
+function intro() {
+  var box = el("section", { class: "intro" });
+  var card = el("div", { class: "card" });
+  card.appendChild(windowBar("KERON_OS :: 침략작전.exe"));
+  var frame = el("div", { class: "portrait-frame" });
+  frame.appendChild(el("img", { class: "portrait", src: "img/keroro.webp", alt: "케로로" }));
+  card.appendChild(frame);
+  card.appendChild(el("h1", {}, "퍼렁별 침략 작전 성공률 테스트"));
+  card.appendChild(el("p", { class: "lead" }, "네가 케로로 소대 지휘관이라면 지구를 정복할 수 있을까? 돌발 상황 12개를 해결해 봐."));
+  card.appendChild(button("btn btn-primary", "작전 개시", start));
+  box.appendChild(card);
+  show(box);
+}
+function start() { state = { i: 0, rate: DATA.start, earth: 0, boom: 0 }; shot = null; builtUpTo = 0; question(); }
+
+function question() {
+  var item = DATA.questions[state.i];
+  var card = el("div", { class: "card" });
+  card.appendChild(windowBar("작전상황_" + String(state.i + 1).padStart(2, "0") + ".log", ["", "navy", "red"][state.i % 3]));
+  var panel = buildPanel(state.i);
+  card.appendChild(panel);
+  var label = el("div", { class: "gauge-label" });
+  label.appendChild(el("span", {}, "침략 성공률"));
+  var num = el("span", {}, state.rate + "%");
+  label.appendChild(num);
+  var bar = el("div", { class: "meter" });
+  var fill = el("span");
+  fill.style.width = state.rate + "%";
+  bar.appendChild(fill);
+  card.appendChild(label);
+  card.appendChild(bar);
+  card.appendChild(el("h2", { class: "question" }, item.q));
+  var list = el("div", { class: "answers" });
+  item.a.forEach(function (choice, index) {
+    var b = button("answer", "", function () {
+      var updated = buildPanel(state.i + 1);
+      panel.replaceWith(updated);
+      var before = state.rate;
+      state.rate = step(before, choice[1]);
+      if (choice[2] === "e") state.earth += 1;
+      if (choice[2] === "b") state.boom += 1;
+      Array.prototype.forEach.call(list.children, function (c) { c.disabled = true; });
+      b.setAttribute("aria-pressed", "true");
+      var diff = state.rate - before;
+      fill.style.width = state.rate + "%";
+      num.textContent = state.rate + "%";
+      var react = el("div", { class: diff < 0 ? "react down" : "react", role: "status" });
+      react.appendChild(el("b", {}, "성공률 " + (diff > 0 ? "+" : "") + diff + "%"));
+      react.appendChild(el("span", {}, choice[3]));
+      card.appendChild(react);
+      var next = button("btn btn-primary btn-more", state.i + 1 < TOTAL ? "다음 상황" : "작전 결과 보기", function () {
+        state.i += 1;
+        if (state.i < TOTAL) question(); else result();
+      });
+      card.appendChild(next);
+      next.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    b.appendChild(el("b", {}, "ABC".charAt(index)));
+    b.appendChild(el("span", {}, choice[0]));
+    list.appendChild(b);
+  });
+  card.appendChild(list);
+  show(card);
+}
+
+function remember(key) {
+  var found = [];
+  try {
+    found = JSON.parse(localStorage.getItem("invasion-found") || "[]");
+    if (found.indexOf(key) < 0) found.push(key);
+    localStorage.setItem("invasion-found", JSON.stringify(found));
+  } catch (e) { found = [key]; }
+  return found.length;
+}
+
+function result() {
+  var verdict = judge(state.rate, state.earth, state.boom, TOTAL);
+  var end = DATA.endings[verdict.key];
+  var count = remember(verdict.key);
+  var card = el("div", { class: "card result" });
+  var frame = el("div", { class: "portrait-frame" });
+  frame.appendChild(el("img", { class: "portrait", src: end.image, alt: end.name }));
+  frame.style.setProperty("--tint", end.color);
+  card.appendChild(windowBar("작전_결과_보고.sav"));
+  card.appendChild(el("p", { class: "nick" }, "@463simroro · 침략 성공률"));
+  card.appendChild(el("strong", { class: "rate" }, verdict.label));
+  card.appendChild(frame);
+  card.appendChild(el("h1", {}, end.name + " · " + end.title));
+  card.appendChild(el("div", { class: "quote" }, "“" + end.line + "”"));
+  card.appendChild(el("p", { class: "lead", style: "margin:14px 0 0" }, end.text));
+  card.appendChild(el("p", { class: "found" }, "발견한 엔딩 " + count + " / " + Object.keys(DATA.endings).length));
+  var actions = el("div", { class: "actions" });
+  actions.appendChild(button("btn btn-red", "★ 결과 공유하기", function () { share(verdict, end); }));
+  actions.appendChild(button("btn btn-ghost", "다시 침략하기", start));
+  actions.appendChild(el("a", { class: "btn btn-navy", href: "https://nadoha.github.io/simroro/" }, "더 많은 정보 보러가기 ↓"));
+  card.appendChild(actions);
+  show(card);
+  shot = makeShot(verdict, end);
+}
+
+function makeShot(verdict, end) {
+  var entry = { url: null, file: null };
+  entry.promise = new Promise(function (resolve) {
+    var img = new Image();
+    function draw(ok) {
+      var c = document.createElement("canvas");
+      c.width = 1080; c.height = 1920;
+      var g = c.getContext("2d");
+      var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+      function box(x, y, w, h, fill) {
+        g.fillStyle = "#111"; g.fillRect(x + 12, y + 12, w, h);
+        g.fillStyle = fill; g.fillRect(x, y, w, h);
+        g.lineWidth = 6; g.strokeStyle = "#111"; g.strokeRect(x, y, w, h);
+      }
+      function text(v, y, size, color) {
+        var s = size;
+        do { g.font = "900 " + s + "px " + FONT; s -= 2; } while (g.measureText(v).width > 840 && s > 20);
+        g.fillStyle = color || "#111"; g.fillText(v, 540, y);
+      }
+      function lines(v, size, max) {
+        g.font = "900 " + size + "px " + FONT;
+        var out = [], cur = "";
+        v.split(" ").forEach(function (word) {
+          var next = cur ? cur + " " + word : word;
+          if (g.measureText(next).width <= max) { cur = next; return; }
+          if (cur) out.push(cur);
+          cur = word;
+        });
+        if (cur) out.push(cur);
+        return out;
+      }
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillStyle = "#FFFDF7"; g.fillRect(0, 0, 1080, 1920);
+      g.fillStyle = "rgba(35,58,139,.10)";
+      for (var x = 0; x < 1080; x += 54) g.fillRect(x, 0, 3, 1920);
+      for (var yy = 0; yy < 1920; yy += 54) g.fillRect(0, yy, 1080, 3);
+      box(70, 170, 940, 1590, "#fff");
+      g.fillStyle = "#8CE000"; g.fillRect(73, 173, 934, 70); g.fillStyle = "#111"; g.fillRect(73, 243, 934, 6);
+      text("\u2605 KERON_OS 침략 작전 결과 \u2605", 210, 34);
+      text("침략 성공률", 305, 46);
+      text(verdict.label, 420, 150);
+      box(150, 525, 780, 540, end.color);
+      g.fillStyle = "rgba(255,255,255,.7)";
+      for (var dx = 175; dx < 915; dx += 38) for (var dy = 550; dy < 1050; dy += 38) { g.beginPath(); g.arc(dx, dy, 5, 0, 7); g.fill(); }
+      if (ok) {
+        var sc = Math.min(720 / img.naturalWidth, 510 / img.naturalHeight);
+        g.drawImage(img, 540 - img.naturalWidth * sc / 2, 795 - img.naturalHeight * sc / 2, img.naturalWidth * sc, img.naturalHeight * sc);
+      }
+      text(end.name + " · " + end.title, 1145, 62);
+      var q = lines("\u201C" + end.line + "\u201D", 42, 760);
+      box(130, 1215, 820, q.length * 62 + 56, "#233A8B");
+      q.forEach(function (v, i) { text(v, 1274 + i * 62, 42, "#fff"); });
+      var y = 1215 + q.length * 62 + 130;
+      lines(end.text, 36, 800).forEach(function (v) { text(v, y, 36); y += 54; });
+      box(220, 1605, 640, 90, "#FFD400");
+      text("나도 해보기  @463simroro", 1652, 36);
+      entry.url = c.toDataURL("image/png");
+      c.toBlob(function (blob) {
+        if (blob && typeof File === "function") entry.file = new File([blob], "invasion-result.png", { type: "image/png" });
+        resolve(entry);
+      }, "image/png");
+    }
+    img.onload = function () { draw(true); };
+    img.onerror = function () { draw(false); };
+    img.src = end.image;
+  });
+  return entry;
+}
+function showShot(url) {
+  var view = el("div", { id: "shot-view", role: "dialog", "aria-label": "결과 이미지" });
+  view.appendChild(el("p", {}, "이미지를 길게 눌러서 저장해"));
+  view.appendChild(el("img", { src: url, alt: "결과 이미지" }));
+  view.appendChild(button("btn btn-sun", "닫기", function () { view.remove(); }));
+  document.body.appendChild(view);
+}
+function share() {
+  function open(entry) {
+    var data = entry.file ? { files: [entry.file] } : null;
+    if (data && navigator.share && navigator.canShare && navigator.canShare(data)) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        showShot(entry.url);
+      });
+      return;
+    }
+    showShot(entry.url);
+  }
+  if (shot.url) open(shot); else shot.promise.then(open);
+}
+intro();
+</script>
+</body>
+</html>
