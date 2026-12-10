@@ -342,6 +342,11 @@
     overflow-wrap: anywhere;
   }
 
+  .match.soul {
+    margin-top: 8px;
+    background: #e3f7c4;
+  }
+
   .match.clash {
     margin-top: 8px;
     background: #ffe4ea;
@@ -1438,7 +1443,7 @@
         "건담 프라모델, 애니, 특촬, 만화에 한 번 꽂히면 밤을 새워.",
         "만담이랑 개그에 소질 있고, 해야 할 집안일은 최대한 미루는 타입이야."
       ],
-      "match": "히나타 후유키(강우주)",
+      "match": "히나타 후유키(강우주)", "soul": "기로로",
       "clash": "히나타 나츠미(강한별)",
       "clashReason": "맨날 나츠미에게 당함",
       "share": "난 케로로. 마감은 내일의 나 담당"
@@ -1454,7 +1459,7 @@
         "좋아하는 사람한테는 솔직하고, 질투도 잘 숨기지 못해.",
         "단맛이랑 과자, 빵은 배신하지 않는다고 믿는 쪽이야."
       ],
-      "match": "니시자와 모모카(유나라)",
+      "match": "니시자와 모모카(유나라)", "soul": "케로로",
       "clash": "기로로",
       "clashReason": "의견 다르면 하극상",
       "share": "난 타마마. 평소엔 착하고 화나면 폭발"
@@ -1470,7 +1475,7 @@
         "게으른 동료를 보면 속이 타는데, 좋아하는 사람을 난처하게 만들고 싶진 않아.",
         "군고구마, 고양이, 장비 손질처럼 소소하고 확실한 걸 좋아해."
       ],
-      "match": "히나타 나츠미(강한별)",
+      "match": "히나타 나츠미(강한별)", "soul": "케로로",
       "clash": "쿠루루",
       "clashReason": "초반부터 견원지간",
       "share": "난 기로로. 마음은 있어도 먼저 안 말해"
@@ -2119,11 +2124,27 @@ function resultBody(character, revisit) {
     rel: "noopener noreferrer"
   });
   namu.textContent = "나무위키에서 보기";
+  var shareResult = el("button", { type: "button", class: "btn btn-sun btn-share-result" });
+  shareResult.textContent = "결과 공유하기";
+  shareResult.addEventListener("click", function () {
+    shareCharacter(character, revisit);
+  });
+  actions.appendChild(shareResult);
   actions.appendChild(namu);
   card.appendChild(line);
   card.appendChild(title);
   card.appendChild(list);
   card.appendChild(match);
+  if (character.soul) {
+    var soul = el("p", { class: "match soul" });
+    var soulLabel = el("span");
+    soulLabel.textContent = "영혼의 단짝";
+    var soulWho = el("strong");
+    soulWho.textContent = character.soul;
+    soul.appendChild(soulLabel);
+    soul.appendChild(soulWho);
+    card.appendChild(soul);
+  }
   card.appendChild(clash);
   if (clashReason) card.appendChild(clashReason);
   card.appendChild(actions);
