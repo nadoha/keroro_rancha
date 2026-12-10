@@ -256,6 +256,17 @@
     outline-offset: 2px;
   }
 
+  .handle-tag {
+    width: fit-content;
+    margin: 0 auto 8px;
+    padding: 4px 16px;
+    background: var(--sun);
+    border: 2.5px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
   .kicker {
     display: block;
     text-align: center;
@@ -2024,7 +2035,7 @@ function paintResult(g, character, img, top) {
   }
   row("잘 맞는 캐릭터", character.match, "#fff6c8");
   if (character.soul) row("영혼의 단짝", character.soul, "#e3f7c4");
-  row("안 맞는 캐릭터", character.clash ? character.clash : "없음", "#ffe4ea");
+  if (character.clash) row("안 맞는 캐릭터", character.clash, "#ffe4ea");
   if (character.clash && character.clashReason) {
     font(700, 30); write(character.clashReason, 136, y + 10, "left", "#8a3d4a");
     y += 50;
@@ -2221,6 +2232,9 @@ function renderQuestion() {
 function resultBody(character, revisit) {
   var card = el("article", { class: "card result" });
   card.appendChild(portrait(character));
+  var handle = el("p", { class: "handle-tag" });
+  handle.textContent = "@463simroro 케로로 테스트";
+  card.appendChild(handle);
   if (!revisit) {
     var heading = el("h1");
     var kicker = el("span", { class: "kicker" });
@@ -2256,7 +2270,7 @@ function resultBody(character, revisit) {
   var clashLabel = el("span");
   clashLabel.textContent = "안 맞는 캐릭터";
   var clashWho = el("strong");
-  clashWho.textContent = character.clash ? character.clash : "없음";
+  clashWho.textContent = character.clash;
   clash.appendChild(clashLabel);
   clash.appendChild(clashWho);
   var clashReason = null;
@@ -2293,7 +2307,7 @@ function resultBody(character, revisit) {
     soul.appendChild(soulWho);
     card.appendChild(soul);
   }
-  card.appendChild(clash);
+  if (character.clash) card.appendChild(clash);
   if (clashReason) card.appendChild(clashReason);
   card.appendChild(actions);
   return card;
