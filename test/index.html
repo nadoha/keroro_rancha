@@ -400,6 +400,22 @@
     line-height: 1.5;
   }
 
+  #shot-view {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(23, 49, 28, 0.92);
+  }
+
+  #shot-view p { margin: 0; color: #fff; font-weight: 800; }
+  #shot-view img { flex: 1; min-height: 0; max-width: 100%; object-fit: contain; }
+  #shot-view .btn { max-width: 408px; flex: none; }
+
   .btn-retake {
     margin-top: 10px;
   }
@@ -1788,7 +1804,6 @@
 <script id="app">
 "use strict";
 
-var TEST_URL = "https://nadoha.github.io/keroro_rancha/test/";
 var STORAGE_KEY = "keroro_rancha_match";
 var FIT_KEY = "keroro_rancha_fit";
 var PAGE_TITLE = "나와 어울리는 케로로 캐릭터는?";
@@ -1913,58 +1928,184 @@ function showToast(message) {
   }, 2200);
 }
 
-function copyWithTextarea(value) {
-  try {
-    var area = document.createElement("textarea");
-    area.value = value;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.top = "0";
-    area.style.left = "0";
-    area.style.fontSize = "16px";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.focus();
-    area.select();
-    var ok = document.execCommand("copy");
-    area.remove();
-    return ok;
-  } catch (e) {
-    return false;
-  }
-}
+/* 결과 화면을 이미지 한 장으로 그린다 (링크 없이 이미지만 공유) */
+var shotCache = {};
 
-function copyText(value) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    return navigator.clipboard.writeText(value).then(function () {
-      return true;
-    }).catch(function () {
-      return copyWithTextarea(value);
-    });
-  }
-  return Promise.resolve(copyWithTextarea(value));
-}
-
-function shareCharacter(character, revisit) {
-  var title = revisit ? "지난번 결과야" : PAGE_TITLE;
-  var text = revisit
-    ? "지난번 결과야. 나랑 어울리는 건 " + character.display + " nadoha.github.io/keroro_rancha/"
-    : character.share;
-  var data = { title: title, text: text, url: TEST_URL };
-  var copied = title + "\n" + text + "\n" + TEST_URL;
-  function fallback() {
-    copyText(copied).then(function (ok) {
-      showToast(ok ? "링크를 복사했어" : "복사하지 못했어");
-    });
-  }
-  if (!navigator.share) {
-    fallback();
-    return;
-  }
-  navigator.share(data).catch(function (err) {
-    if (err && err.name === "AbortError") return;
-    fallback();
+function wrapText(g, value, maxWidth) {
+  var lines = [];
+  var current = "";
+  value.split(" ").forEach(function (word) {
+    var next = current ? current + " " + word : word;
+    if (g.measureText(next).width <= maxWidth) { current = next; return; }
+    if (current) lines.push(current);
+    current = word;
+    while (g.measureText(current).width > maxWidth) {
+      var cut = current.length - 1;
+      while (cut > 1 && g.measureText(current.slice(0, cut)).width > maxWidth) cut -= 1;
+      lines.push(current.slice(0, cut));
+      current = current.slice(cut);
+    }
   });
+  if (current) lines.push(current);
+  return lines;
+}
+
+function paintResult(g, character, img, top) {
+  var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+  var INK = "#17311c";
+  function round(x, y, w, h, r, fill) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+    g.fillStyle = fill;
+    g.fill();
+    g.lineWidth = 6;
+    g.strokeStyle = INK;
+    g.stroke();
+  }
+  function font(weight, size) { g.font = weight + " " + size + "px " + FONT; }
+  function write(value, x, y, align, color) {
+    g.textAlign = align || "center";
+    g.fillStyle = color || INK;
+    g.fillText(value, x, y);
+  }
+  g.textBaseline = "middle";
+  var y = top + 50;
+
+  if (img) {
+    round(120, y, 840, 560, 44, "#eef9dd");
+    var scale = Math.min(800 / img.naturalWidth, 530 / img.naturalHeight);
+    var w = img.naturalWidth * scale;
+    var h = img.naturalHeight * scale;
+    g.drawImage(img, 540 - w / 2, y + 280 - h / 2, w, h);
+    y += 600;
+  }
+  font(800, 36); write("너와 어울리는 캐릭터는", 540, y + 22, "center", "#157a34");
+  y += 56;
+  var size = 76;
+  do { font(900, size); size -= 2; } while (g.measureText(character.display).width > 840 && size > 40);
+  write(character.display, 540, y + 48);
+  y += 112;
+
+  font(800, 38);
+  var quote = wrapText(g, character.line, 780);
+  round(120, y, 840, quote.length * 54 + 44, 30, "#f3fbe8");
+  quote.forEach(function (text, i) { write(text, 540, y + 50 + i * 54); });
+  y += quote.length * 54 + 82;
+
+  font(500, 32);
+  character.traits.forEach(function (trait) {
+    var lines = wrapText(g, trait, 780);
+    g.beginPath(); g.arc(138, y + 20, 10, 0, 7); g.fillStyle = "#8ed84f"; g.fill();
+    g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+    lines.forEach(function (text, i) { write(text, 170, y + 22 + i * 46, "left"); });
+    y += lines.length * 46 + 16;
+  });
+  y += 16;
+
+  function row(label, who, fill) {
+    round(120, y, 840, 96, 30, fill);
+    font(800, 34); write(label, 152, y + 50, "left");
+    var s = 36;
+    do { font(900, s); s -= 2; } while (g.measureText(who).width > 520 && s > 22);
+    write(who, 928, y + 50, "right");
+    y += 114;
+  }
+  row("잘 맞는 캐릭터", character.match, "#fff6c8");
+  if (character.soul) row("영혼의 단짝", character.soul, "#e3f7c4");
+  row("안 맞는 캐릭터", character.clash ? character.clash : "없음", "#ffe4ea");
+  if (character.clash && character.clashReason) {
+    font(700, 30); write(character.clashReason, 136, y + 10, "left", "#8a3d4a");
+    y += 50;
+  }
+  return y + 30 - top;
+}
+
+function makeShot(character) {
+  if (shotCache[character.doc]) return shotCache[character.doc].promise;
+  var entry = shotCache[character.doc] = { url: null, file: null };
+  entry.promise = new Promise(function (resolve) {
+    function draw(img) {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 2400;
+      var g = canvas.getContext("2d");
+      var height = paintResult(g, character, img, 0);
+      canvas.height = Math.max(1920, height + 120);
+      var top = Math.round((canvas.height - height) / 2);
+      g = canvas.getContext("2d");
+      g.fillStyle = "#c8ef8c";
+      g.fillRect(0, 0, canvas.width, canvas.height);
+      g.fillStyle = INK_SHADOW;
+      fillCard(g, 70, top + 16, 940, height);
+      g.fillStyle = "#fffdf8";
+      fillCard(g, 70, top, 940, height);
+      g.lineWidth = 8; g.strokeStyle = INK_SHADOW; g.stroke();
+      paintResult(g, character, img, top);
+      entry.url = canvas.toDataURL("image/png");
+      canvas.toBlob(function (blob) {
+        if (blob && typeof File === "function") entry.file = new File([blob], "keroro-result.png", { type: "image/png" });
+        resolve(entry);
+      }, "image/png");
+    }
+    var img = new Image();
+    img.onload = function () { draw(img); };
+    img.onerror = function () { draw(null); };
+    img.src = character.image;
+  });
+  return entry.promise;
+}
+
+var INK_SHADOW = "#17311c";
+
+function fillCard(g, x, y, w, h) {
+  var r = 60;
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+  g.fill();
+}
+
+/* 공유창이 없는 브라우저(인스타 안 등): 이미지를 띄워 길게 눌러 저장 */
+function showShot(url) {
+  var old = document.getElementById("shot-view");
+  if (old) old.remove();
+  var view = el("div", { id: "shot-view", role: "dialog", "aria-label": "결과 이미지" });
+  var guide = el("p");
+  guide.textContent = "이미지를 길게 눌러서 저장해";
+  var img = el("img", { src: url, alt: "결과 이미지" });
+  var close = el("button", { type: "button", class: "btn btn-sun" });
+  close.textContent = "닫기";
+  close.addEventListener("click", function () { view.remove(); });
+  view.appendChild(guide);
+  view.appendChild(img);
+  view.appendChild(close);
+  document.body.appendChild(view);
+}
+
+function shareCharacter(character) {
+  function open(entry) {
+    var data = entry.file ? { files: [entry.file] } : null;
+    if (data && navigator.share && navigator.canShare && navigator.canShare(data)) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        showShot(entry.url);
+      });
+      return;
+    }
+    showShot(entry.url);
+  }
+  var cached = shotCache[character.doc];
+  if (cached && cached.url) { open(cached); return; }
+  makeShot(character).then(open);
 }
 
 var quiz = JSON.parse(document.getElementById("quiz-data").textContent);
@@ -2239,6 +2380,7 @@ function renderResult(character, revisit) {
     root.appendChild(banner);
   }
   root.appendChild(resultBody(character, revisit));
+  makeShot(character);
   root.appendChild(renderFit(character, revisit));
   var more = el("a", { class: "btn btn-primary btn-more", href: "https://nadoha.github.io/simroro/" });
   more.textContent = "더 많은 정보 보러가기 ↓";
