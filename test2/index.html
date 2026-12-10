@@ -2219,6 +2219,8 @@ function drawStory(character) {
         text(stat[0], 130, top + 24, 34, "#111", 220, "left");
         g.fillStyle = "#FFFDF7"; g.fillRect(370, top, 480, 46);
         g.fillStyle = STAT_COLORS[i]; g.fillRect(370, top, 480 * stat[1] / 100, 46);
+        g.fillStyle = "#111";
+        for (var tick = 20; tick < 480 * stat[1] / 100; tick += 24) g.fillRect(370 + tick, top, Math.min(5, 480 * stat[1] / 100 - tick), 46);
         g.lineWidth = 5; g.strokeStyle = "#111"; g.strokeRect(370, top, 480, 46);
         text(stat[1] + "%", 955, top + 24, 34, "#111", 100, "right");
       });
