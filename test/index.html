@@ -1984,6 +1984,13 @@ function paintResult(g, character, img, top) {
     g.drawImage(img, 540 - w / 2, y + 280 - h / 2, w, h);
     y += 600;
   }
+  /* 어디서 한 테스트인지: 잘라 올려도 남게 이름 바로 위에 */
+  font(900, 34);
+  var tag = "@463simroro 케로로 테스트";
+  var tagWidth = g.measureText(tag).width + 64;
+  round(540 - tagWidth / 2, y - 4, tagWidth, 64, 32, "#ffe56a");
+  write(tag, 540, y + 29);
+  y += 82;
   font(800, 36); write("너와 어울리는 캐릭터는", 540, y + 22, "center", "#157a34");
   y += 56;
   var size = 76;
