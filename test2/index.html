@@ -2198,47 +2198,80 @@ function drawStory(character) {
   g.fillStyle = "rgba(35,58,139,.10)";
   for (var x = 0; x < 1080; x += 54) g.fillRect(x, 0, 3, 1920);
   for (var y = 0; y < 1920; y += 54) g.fillRect(0, y, 1080, 3);
-  /* 위아래는 스토리 UI에 가려지는 영역이라 비워 둠 */
-  box(70, 170, 940, 1590, "#fff");
-  g.fillStyle = "#8CE000"; g.fillRect(73, 173, 934, 70); g.fillStyle = "#111"; g.fillRect(73, 243, 934, 6);
-  text("★ KERON_OS 대원 판별 결과 ★", 540, 210, 34, "#111");
-  text(character.nickname, 540, 305, 46, "#111", 860);
-  text(character.display, 540, 390, 88, "#111", 860);
-  box(150, 465, 780, 540, character.color);
+  /* 결과와 닮은 점까지 스토리 한 장에 */
+  box(70, 60, 940, 1790, "#fff");
+  g.fillStyle = "#8CE000"; g.fillRect(73, 63, 934, 66); g.fillStyle = "#111"; g.fillRect(73, 129, 934, 6);
+  text("★ KERON_OS 대원 판별 결과 ★", 540, 98, 34, "#111");
+  text(character.nickname, 540, 175, 40, "#111", 860);
+  text(character.display, 540, 248, 76, "#111", 860);
+  box(150, 305, 780, 410, character.color);
   g.fillStyle = "rgba(255,255,255,.7)";
-  for (var dx = 175; dx < 915; dx += 38) for (var dy = 490; dy < 990; dy += 38) { g.beginPath(); g.arc(dx, dy, 5, 0, 7); g.fill(); }
+  for (var dx = 175; dx < 915; dx += 38) for (var dy = 330; dy < 700; dy += 38) { g.beginPath(); g.arc(dx, dy, 5, 0, 7); g.fill(); }
   return new Promise(function (resolve) {
     function rest(img) {
       if (img) {
-        var scale = Math.min(720 / img.naturalWidth, 510 / img.naturalHeight);
+        var scale = Math.min(740 / img.naturalWidth, 385 / img.naturalHeight);
         var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
-        g.drawImage(img, 540 - w / 2, 735 - h / 2, w, h);
+        g.drawImage(img, 540 - w / 2, 510 - h / 2, w, h);
       }
       character.stats.forEach(function (stat, i) {
-        var top = 1050 + i * 72;
-        text(stat[0], 130, top + 24, 34, "#111", 220, "left");
-        g.fillStyle = "#FFFDF7"; g.fillRect(370, top, 480, 46);
-        g.fillStyle = STAT_COLORS[i]; g.fillRect(370, top, 480 * stat[1] / 100, 46);
+        var top = 750 + i * 60;
+        var width = 480 * stat[1] / 100;
+        text(stat[0], 130, top + 21, 32, "#111", 220, "left");
+        g.fillStyle = "#FFFDF7"; g.fillRect(370, top, 480, 40);
+        g.fillStyle = STAT_COLORS[i]; g.fillRect(370, top, width, 40);
         g.fillStyle = "#111";
-        for (var tick = 20; tick < 480 * stat[1] / 100; tick += 24) g.fillRect(370 + tick, top, Math.min(5, 480 * stat[1] / 100 - tick), 46);
-        g.lineWidth = 5; g.strokeStyle = "#111"; g.strokeRect(370, top, 480, 46);
-        text(stat[1] + "%", 955, top + 24, 34, "#111", 100, "right");
+        for (var tick = 20; tick < width; tick += 24) g.fillRect(370 + tick, top, Math.min(5, width - tick), 40);
+        g.lineWidth = 5; g.strokeStyle = "#111"; g.strokeRect(370, top, 480, 40);
+        text(stat[1] + "%", 955, top + 21, 32, "#111", 100, "right");
       });
       var solo = !character.clash;
       var mid = solo ? 540 : 325;
-      box(130, 1290, solo ? 820 : 390, 190, "#FFD400");
-      text("환장의 짝꿍", mid, 1330, 30);
-      text(character.match, mid, 1390, 44, "#111", solo ? 780 : 355);
-      if (character.soul) text("영혼의 단짝 · " + character.soul, mid, 1445, 28, "#111", solo ? 780 : 355);
+      box(130, 945, solo ? 820 : 390, 160, "#FFD400");
+      text("환장의 짝꿍", mid, 978, 28);
+      text(character.match, mid, character.soul ? 1032 : 1048, 42, "#111", solo ? 780 : 355);
+      if (character.soul) text("영혼의 단짝 · " + character.soul, mid, 1077, 28, "#111", solo ? 780 : 355);
       if (!solo) {
-        box(560, 1290, 390, 190, "#E8412C");
-        text("뒷목 빌런", 755, 1335, 30, "#fff");
-        text(character.clash, 755, 1395, 44, "#fff", 355);
-        text(character.clashReason || "", 755, 1450, 28, "#fff", 355);
+        box(560, 945, 390, 160, "#E8412C");
+        text("뒷목 빌런", 755, 978, 28, "#fff");
+        text(character.clash, 755, 1032, 42, "#fff", 355);
+        text(character.clashReason || "", 755, 1077, 26, "#fff", 355);
       }
-      box(130, 1525, 820, 130, "#233A8B");
-      text("“" + character.quote + "”", 540, 1590, 40, "#fff", 770);
-      text("나도 해보기  @463simroro", 540, 1715, 34, "#111", 800);
+      box(130, 1135, 820, 100, "#233A8B");
+      text("“" + character.quote + "”", 540, 1186, 38, "#fff", 770);
+
+      box(130, 1265, 820, 500, "#fff");
+      g.fillStyle = "#233A8B"; g.fillRect(133, 1268, 814, 56); g.fillStyle = "#111"; g.fillRect(133, 1324, 814, 5);
+      text("대원_프로필.txt", 160, 1297, 28, "#fff", 500, "left");
+      text("이런 점이 닮았어", 170, 1375, 36, "#111", 740, "left");
+      function wrap(value) {
+        var lines = [], current = "";
+        value.split(" ").forEach(function (word) {
+          var next = current ? current + " " + word : word;
+          if (current && g.measureText(next).width > 720) { lines.push(current); current = word; }
+          else current = next;
+        });
+        if (current) lines.push(current);
+        return lines;
+      }
+      /* 칸에 다 들어갈 때까지 글자를 조금씩 줄임 */
+      var size = 33, blocks, height;
+      do {
+        size -= 1;
+        g.font = "700 " + size + "px " + FONT;
+        blocks = character.traits.map(wrap);
+        height = blocks.reduce(function (sum, lines) { return sum + lines.length * size * 1.45 + 14; }, 0);
+      } while (height > 335 && size > 20);
+      var y = 1430;
+      blocks.forEach(function (lines) {
+        g.textAlign = "left"; g.textBaseline = "middle";
+        g.font = "900 " + size + "px " + FONT; g.fillStyle = "#233A8B"; g.fillText("★", 168, y);
+        g.font = "700 " + size + "px " + FONT; g.fillStyle = "#111";
+        lines.forEach(function (line, i) { g.fillText(line, 212, y + i * size * 1.45); });
+        y += lines.length * size * 1.45 + 14;
+      });
+      window.lastShotFit = { size: size, bottom: y };
+      text("나도 해보기  @463simroro", 540, 1812, 34, "#111", 800);
       resolve(canvas);
     }
     var img = new Image();
