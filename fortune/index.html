@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>오늘의 케로로 운세</title>
-<meta name="description" content="하루에 한 번, 케로로 친구들이 알려주는 오늘의 운세.">
+<meta name="description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nadoha.github.io/keroro_rancha/fortune/">
 <meta property="og:title" content="오늘의 케로로 운세">
-<meta property="og:description" content="하루에 한 번, 케로로 친구들이 알려주는 오늘의 운세.">
+<meta property="og:description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
 <meta property="og:image" content="https://nadoha.github.io/keroro_rancha/fortune/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -37,22 +37,22 @@ canvas,#result img{display:block;width:100%;height:auto}
   <div class="bar"><span>KERON_OS :: 오늘의운세.exe</span><span>_ □ ×</span></div>
   <img id="preview" src="img/keroro.webp" alt="케로로">
   <h1>오늘의 케로로 운세</h1>
-  <p>오늘은 누가 네 운세를 봐줄까?<br>하루에 한 번만 뽑을 수 있어.</p>
+  <p>오늘은 누가 여러분의 운세를 봐줄까요?<br>하루에 한 번만 뽑을 수 있어요.</p>
   <button class="btn" id="draw">오늘의 운세 뽑기</button>
  </section>
  <section id="result" hidden>
   <img id="card" alt="오늘의 운세 결과">
-  <p style="margin:0;font-weight:800">내일 오면 새 운세가 나와</p>
+  <p style="margin:0;font-weight:800">내일 오면 새 운세가 나와요</p>
   <button class="btn red" id="share">★ 운세 공유하기</button>
   <a class="btn navy" href="https://nadoha.github.io/simroro/">더 많은 정보 보러가기 ↓</a>
  </section>
 </main>
 <script>
 var WHO=[
- ["keroro","케로로","#8CE000",["오늘은 계획 없이 가도 되는 날이다 게로!","지갑을 조심해라. 신상이 너를 부른다 게로.","미뤄둔 청소, 오늘 하면 칭찬받는다 게로.","네 한마디에 분위기가 산다. 먼저 말 걸어라 게로."]],
+ ["keroro","케로로","#8CE000",["오늘은 계획 없이 가도 되는 날입니다! 게로게로~","지갑을 조심하십시오. 건프라 신상이 부르고 있지 말입니다.","미뤄둔 청소를 하면 칭찬받는 날입니다! 게로~","먼저 말을 걸어보십시오. 분위기가 확 살아날 겁니다!"]],
  ["tamama","타마마","#FFD400",["좋아하는 사람한테 먼저 연락해 보세요!","질투 날 일이 있어도 과자 하나 먹고 참아요.","오늘의 당 충전은 무죄예요!","귀여움으로 밀어붙이면 통하는 날이에요."]],
  ["giroro","기로로","#FF8A7A",["준비한 만큼 나온다. 한 번 더 점검해.","솔직하게 말해. 돌려 말하면 못 알아듣는다.","무리하지 마라. 쉬는 것도 작전이다.","따뜻한 거 하나 챙겨 먹어. 군고구마 같은 거."]],
- ["kururu","쿠루루","#FFC21A",["크크큭… 남들이 놓친 게 네 눈엔 보일 거다.","오늘 산 물건, 영수증은 챙겨라. 크크.","저장 버튼부터 눌러라. 이유는 묻지 말고.","혼자 파고드는 일이 잘 풀리는 날이다. 크크큭."]],
+ ["kururu","쿠루루","#FFC21A",["쿡쿡쿡… 남들이 놓친 게 네 눈엔 보일 거다.","오늘 산 물건, 영수증은 챙겨둬. 쿡쿡.","저장 버튼부터 눌러. 이유는 묻지 말고. 쿡쿡쿡.","혼자 파고드는 일이 잘 풀리는 날이다. 쿡쿡쿡."]],
  ["dororo","도로로","#9ADCF7",["작은 배려가 크게 돌아올 것이오.","잊고 지낸 친구가 생각나면 안부를 물으시오.","서두르지 않으면 실수도 없소.","오늘은 당신을 알아주는 이가 있을 것이오."]],
  ["angol","앙골 모아","#FFB8DC",["말하자면, 만사형통! 하고 싶은 걸 해보세요.","화날 때는 심호흡. 말하자면, 일촉즉발이니까요.","누군가를 돕게 돼요. 말하자면, 상부상조!","좋은 소식이 와요. 말하자면, 낭보도착?"]],
  ["fuyuki","히나타 후유키","#9AE0A3",["궁금했던 걸 검색해 봐. 재밌는 걸 찾을 거야.","우연이 두 번 겹치면 그냥 넘기지 마.","책이나 영상 하나가 힌트가 될지도 몰라.","친구 얘기를 끝까지 들어주면 좋은 일이 생겨."]],
@@ -130,7 +130,7 @@ try{if(localStorage.getItem("fortune-seen")===today())show()}catch(e){}
 $("share").addEventListener("click",function(){
   var data=file&&{files:[file]};
   if(data&&navigator.share&&navigator.canShare&&navigator.canShare(data)){navigator.share(data).catch(function(){});return}
-  alert("이미지를 길게 눌러서 저장해");
+  alert("이미지를 길게 눌러서 저장해주세요");
 });
 </script>
 </body>
