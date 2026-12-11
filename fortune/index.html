@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>오늘의 케로로 운세</title>
+<meta name="description" content="하루에 한 번, 케로로 친구들이 알려주는 오늘의 운세.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nadoha.github.io/keroro_rancha/fortune/">
+<meta property="og:title" content="오늘의 케로로 운세">
+<meta property="og:description" content="하루에 한 번, 케로로 친구들이 알려주는 오늘의 운세.">
+<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/fortune/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:#FFFDF7 linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px);background-image:linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,58,139,.09) 1px,transparent 1px);background-size:22px 22px;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all}
+main{width:min(100%,440px);min-height:100dvh;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:14px}
+.card{background:#fff;border:2.5px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111;padding:0 14px 16px}
+.bar{display:flex;justify-content:space-between;margin:0 -14px 14px;padding:7px 10px;border-bottom:2.5px solid #111;background:#8CE000;font:800 .74rem ui-monospace,Menlo,monospace;border-radius:3px 3px 0 0}
+h1{font-size:1.6rem;text-align:center;font-weight:900;letter-spacing:-.03em;margin:10px 0 6px}
+p{text-align:center;font-size:.95rem;margin-bottom:12px}
+canvas,#result img{display:block;width:100%;height:auto}
+#preview{width:100%;height:260px;object-fit:contain;border:2.5px solid #111;background:#eef7dc}
+.btn{width:100%;min-height:52px;border:2.5px solid #111;border-radius:6px;font-family:inherit;font-weight:900;font-size:1.02rem;text-align:center;color:#111}
+.btn{display:flex;align-items:center;justify-content:center;background:#8CE000;box-shadow:4px 4px 0 #111;cursor:pointer;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.red{background:#E8412C;color:#fff}.ghost{background:#FFFDF7}.navy{background:#233A8B;color:#fff}
+#result{display:flex;flex-direction:column;gap:12px}
+#result img{border:2.5px solid #111;box-shadow:4px 4px 0 #111}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <section id="intro" class="card">
+  <div class="bar"><span>KERON_OS :: 오늘의운세.exe</span><span>_ □ ×</span></div>
+  <img id="preview" src="img/keroro.webp" alt="케로로">
+  <h1>오늘의 케로로 운세</h1>
+  <p>오늘은 누가 네 운세를 봐줄까?<br>하루에 한 번만 뽑을 수 있어.</p>
+  <button class="btn" id="draw">오늘의 운세 뽑기</button>
+ </section>
+ <section id="result" hidden>
+  <img id="card" alt="오늘의 운세 결과">
+  <p style="margin:0;font-weight:800">내일 오면 새 운세가 나와</p>
+  <button class="btn red" id="share">★ 운세 공유하기</button>
+  <a class="btn navy" href="https://nadoha.github.io/simroro/">더 많은 정보 보러가기 ↓</a>
+ </section>
+</main>
+<script>
+var WHO=[
+ ["keroro","케로로","#8CE000",["오늘은 계획 없이 가도 되는 날이다 게로!","지갑을 조심해라. 신상이 너를 부른다 게로.","미뤄둔 청소, 오늘 하면 칭찬받는다 게로.","네 한마디에 분위기가 산다. 먼저 말 걸어라 게로."]],
+ ["tamama","타마마","#FFD400",["좋아하는 사람한테 먼저 연락해 보세요!","질투 날 일이 있어도 과자 하나 먹고 참아요.","오늘의 당 충전은 무죄예요!","귀여움으로 밀어붙이면 통하는 날이에요."]],
+ ["giroro","기로로","#FF8A7A",["준비한 만큼 나온다. 한 번 더 점검해.","솔직하게 말해. 돌려 말하면 못 알아듣는다.","무리하지 마라. 쉬는 것도 작전이다.","따뜻한 거 하나 챙겨 먹어. 군고구마 같은 거."]],
+ ["kururu","쿠루루","#FFC21A",["크크큭… 남들이 놓친 게 네 눈엔 보일 거다.","오늘 산 물건, 영수증은 챙겨라. 크크.","저장 버튼부터 눌러라. 이유는 묻지 말고.","혼자 파고드는 일이 잘 풀리는 날이다. 크크큭."]],
+ ["dororo","도로로","#9ADCF7",["작은 배려가 크게 돌아올 것이오.","잊고 지낸 친구가 생각나면 안부를 물으시오.","서두르지 않으면 실수도 없소.","오늘은 당신을 알아주는 이가 있을 것이오."]],
+ ["angol","앙골 모아","#FFB8DC",["말하자면, 만사형통! 하고 싶은 걸 해보세요.","화날 때는 심호흡. 말하자면, 일촉즉발이니까요.","누군가를 돕게 돼요. 말하자면, 상부상조!","좋은 소식이 와요. 말하자면, 낭보도착?"]],
+ ["fuyuki","히나타 후유키","#9AE0A3",["궁금했던 걸 검색해 봐. 재밌는 걸 찾을 거야.","우연이 두 번 겹치면 그냥 넘기지 마.","책이나 영상 하나가 힌트가 될지도 몰라.","친구 얘기를 끝까지 들어주면 좋은 일이 생겨."]],
+ ["natsumi","히나타 나츠미","#FFAE75",["할 일은 오전에 끝내. 저녁이 편해져.","괜찮은 척하지 말고 힘들면 말해.","몸을 조금만 움직여도 기분이 확 풀려.","거절할 건 거절해. 오늘은 그게 맞아."]],
+ ["momoka","니시자와 모모카","#FFB0C8",["용기 내면 한 발 가까워지는 날이에요.","마음이 두 개일 땐 먼저 든 쪽을 믿어요.","정성 들인 건 꼭 알아봐 줘요.","거울 보고 한 번 웃고 나가요."]],
+ ["mutsumi","호조 무츠미","#B3C4FF",["바람이 좋은 날. 잠깐 걸어보는 건 어때?","떠오른 건 바로 적어둬. 금방 날아가.","정답을 안 정해도 괜찮은 하루야.","지나가는 말 한마디가 오래 남을 거야."]],
+ ["koyuki","아즈마야 코유키","#FF9DBA",["먼저 인사하면 하루가 달라져요!","새로운 걸 배우기 좋은 날이에요.","소중한 사람과 맛있는 걸 나눠 드세요.","발밑 조심! 덤벙대기 쉬운 날이에요."]],
+ ["garuru","가루루","#B9A4FF",["목표는 하나만 정해라. 명중률이 오른다.","감정적인 답장은 한 시간 뒤에 보내라.","네 실력을 보여줄 기회가 온다.","보고는 짧게, 마무리는 확실하게."]]
+];
+var ITEM=["귤","이어폰","편의점 삼각김밥","핸드크림","별 스티커","따뜻한 양말","오래된 만화책","초록색 펜","우산","군고구마","보조 배터리","좋아하는 노래 한 곡"];
+var CARE=["충동구매","답장 미루기","밤샘","빈속에 커피","괜한 참견","폰 배터리","말실수","\"5분만 더\"","단 것 폭식","잃어버리기"];
+var FONT='-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);return (h^(h>>>15))>>>0}
+function today(){var d=new Date();return d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate()}
+function visitor(){try{var v=localStorage.getItem("fortune-id");if(!v){v=String(Math.random()).slice(2);localStorage.setItem("fortune-id",v)}return v}catch(e){return "guest"}}
+function fortune(date,id){
+  function n(key,len){return hash(key+"|"+date+"|"+id)%len}
+  var who=WHO[n("who",WHO.length)];
+  return {date:date,key:who[0],name:who[1],color:who[2],line:who[3][n("line",who[3].length)],
+    star:3+n("star",3),love:2+n("love",4),money:2+n("money",4),item:ITEM[n("item",ITEM.length)],care:CARE[n("care",CARE.length)]};
+}
+function load(src){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=src})}
+// 그림 파일의 투명 여백을 빼고, 몸 중심(발·아래쪽)을 상자 가운데에 맞춘다
+function place(g,art,key){
+  var w=art.naturalWidth,h=art.naturalHeight,t=document.createElement("canvas");t.width=w;t.height=h;
+  var tg=t.getContext("2d");tg.drawImage(art,0,0);
+  var d=tg.getImageData(0,0,w,h).data;
+  function bounds(y0,y1){var l=w,r=0,top=h,bot=0;for(var y=y0;y<y1;y++)for(var x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<top)top=y;if(y>bot)bot=y}return {l:l,r:r+1,t:top,b:bot+1}}
+  var all=bounds(0,h),bw=all.r-all.l,bh=all.b-all.t,tall=bh/bw>1.6&&key!=="garuru",cut=tall?Math.round(bh*.56):bh;
+  var shown=bounds(all.t,all.t+cut),base=key==="mutsumi"?bounds(all.t,all.t+Math.round(bh*.18)):tall?bounds(all.b-Math.round(bh*.12),all.b):all /* 사부로는 머리 기준 */,cx=key==="garuru"?w*.57:(base.l+base.r)/2; // 가루루는 총 때문에 얼굴 위치를 직접 지정
+  var half=Math.max(cx-shown.l,shown.r-cx),k=Math.min(365/half,(tall?640:630)/cut);
+  var top=tall?945-cut*k:615-cut*k/2;
+  g.drawImage(art,0,all.t,w,cut,540-cx*k,top,w*k,cut*k);
+}
+function card(f,art){
+  var c=document.createElement("canvas");c.width=1080;c.height=1920;
+  var g=c.getContext("2d");
+  function box(x,y,w,h,fill){g.fillStyle="#111";g.fillRect(x+12,y+12,w,h);g.fillStyle=fill;g.fillRect(x,y,w,h);g.lineWidth=6;g.strokeStyle="#111";g.strokeRect(x,y,w,h)}
+  function text(v,x,y,size,color,align,max){g.textAlign=align||"center";var s=size;do{g.font="900 "+s+"px "+FONT;s-=2}while(g.measureText(v).width>(max||840)&&s>20);g.fillStyle=color||"#111";g.fillText(v,x,y)}
+  function wrap(v,size,max){g.font="900 "+size+"px "+FONT;var out=[],cur="";v.split(" ").forEach(function(w){var n=cur?cur+" "+w:w;if(g.measureText(n).width<=max){cur=n;return}if(cur)out.push(cur);cur=w});out.push(cur);return out}
+  g.textBaseline="middle";
+  g.fillStyle="#FFFDF7";g.fillRect(0,0,1080,1920);
+  g.fillStyle="rgba(35,58,139,.10)";for(var x=0;x<1080;x+=54)g.fillRect(x,0,3,1920);for(var y=0;y<1920;y+=54)g.fillRect(0,y,1080,3);
+  box(70,130,940,1670,"#fff");
+  g.fillStyle="#8CE000";g.fillRect(73,133,934,100);g.fillStyle="#111";g.fillRect(73,233,934,6);
+  text("★ "+f.date+" 오늘의 운세 ★",540,185,48);
+  box(150,285,780,660,f.color);
+  g.fillStyle="rgba(255,255,255,.65)";for(var dx=178;dx<910;dx+=42)for(var dy=312;dy<930;dy+=42){g.beginPath();g.arc(dx,dy,6,0,7);g.fill()}
+  if(art)place(g,art,f.key);
+  text(f.name+"의 한마디",540,1008,40,"#233A8B");
+  var v0="“"+f.line+"”",q=wrap(v0,48,760);for(var m=740;m>300&&wrap(v0,48,m).length===q.length;m-=20)q=wrap(v0,48,m);
+  box(130,1050,820,200,"#233A8B");
+  q.forEach(function(v,i){text(v,540,1150+(i-(q.length-1)/2)*68,48,"#fff","center",780)});
+  [["총운",f.star],["애정",f.love],["금전",f.money]].forEach(function(r,i){
+    var y=1325+i*74;text(r[0],250,y,40,"#111","left");
+    for(var s=0;s<5;s++)text("★",470+s*80,y,58,s<r[1]?"#FFB800":"#DCDCD5");
+  });
+  box(130,1560,390,110,"#FFD400");text("행운 아이템",325,1590,26,"#555");text(f.item,325,1636,38,"#111","center",360);
+  box(560,1560,390,110,"#FFE3DE");text("오늘 조심",755,1590,26,"#555");text(f.care,755,1636,38,"#111","center",360);
+  box(220,1705,640,66,"#8CE000");text("내 운세 보기  @463simroro",540,1739,32);
+  return c;
+}
+var $=function(id){return document.getElementById(id)},file=null;
+function show(){
+  var f=fortune(today(),visitor());
+  return load("img/"+f.key+".webp").then(function(art){
+    var c=card(f,art);$("card").src=c.toDataURL("image/png");
+    c.toBlob(function(b){if(b&&typeof File==="function")file=new File([b],"keroro-fortune.png",{type:"image/png"})},"image/png");
+    $("intro").hidden=true;$("result").hidden=false;window.scrollTo(0,0);
+    try{localStorage.setItem("fortune-seen",today())}catch(e){}
+  });
+}
+$("draw").addEventListener("click",show);
+try{if(localStorage.getItem("fortune-seen")===today())show()}catch(e){}
+$("share").addEventListener("click",function(){
+  var data=file&&{files:[file]};
+  if(data&&navigator.share&&navigator.canShare&&navigator.canShare(data)){navigator.share(data).catch(function(){});return}
+  alert("이미지를 길게 눌러서 저장해");
+});
+</script>
+</body>
+</html>
