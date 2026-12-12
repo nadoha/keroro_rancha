@@ -10,19 +10,19 @@
 <meta name="description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://nadoha.github.io/keroro_rancha/test/">
+<meta property="og:url" content="https://simroro.github.io/keroro_rancha/test/">
 <meta property="og:title" content="나와 어울리는 케로로 캐릭터는? | 인스타 심로로">
 <meta property="og:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
-<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
+<meta property="og:image" content="https://simroro.github.io/keroro_rancha/test/cover.webp">
 <meta property="og:image:width" content="624">
 <meta property="og:image:height" content="900">
 <meta property="og:image:alt" content="개구리 중사 케로로">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나와 어울리는 케로로 캐릭터는? | 인스타 심로로">
 <meta name="twitter:description" content="질문 12개만 고르면, 너랑 제일 잘 맞는 캐릭터가 정해져. 지난 결과는 남겨 두고, 바꾸고 싶으면 다시 해.">
-<meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/test/cover.webp">
+<meta name="twitter:image" content="https://simroro.github.io/keroro_rancha/test/cover.webp">
 <meta name="twitter:image:alt" content="개구리 중사 케로로">
-<link rel="canonical" href="https://nadoha.github.io/keroro_rancha/test/">
+<link rel="canonical" href="https://simroro.github.io/keroro_rancha/test/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='40' rx='22' ry='16' fill='%238ed84f' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='20' cy='22' r='8' fill='%23fffdf8' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='44' cy='22' r='8' fill='%23fffdf8' stroke='%2317311c' stroke-width='3'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%2317311c'/%3E%3Ccircle cx='46' cy='22' r='3' fill='%2317311c'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -235,6 +235,7 @@
     box-shadow: 0 4px 0 var(--line);
   }
 
+  .ig-follow{margin:14px 0 4px;text-align:center}.ig-follow p{margin:0 0 8px;font-weight:800;font-size:.95rem;color:#111}.btn-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)!important;color:#fff!important}.ig-mini{text-align:center;margin:18px 0 6px;font-size:.8rem;font-weight:700;opacity:.7}.ig-mini a{color:inherit}
   .btn-primary { background: var(--green); color: #fff; }
   .btn-sun { background: var(--sun); color: var(--ink); }
   .btn-ghost { background: #fff; color: var(--ink); }
@@ -500,6 +501,7 @@
 <body>
 <div class="shell">
   <main id="screen"></main>
+  <p class="ig-mini"><a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">케로로 소식 · 인스타 @463simroro</a></p>
 </div>
 <noscript><p class="noscript">이 테스트는 자바스크립트가 있어야 볼 수 있어.</p></noscript>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2403,10 +2405,22 @@ function renderResult(character, revisit) {
   root.appendChild(resultBody(character, revisit));
   makeShot(character);
   root.appendChild(renderFit(character, revisit));
-  var more = el("a", { class: "btn btn-primary btn-more", href: "https://nadoha.github.io/simroro/" });
+  root.appendChild(igBox());
+  var more = el("a", { class: "btn btn-primary btn-more", href: "https://simroro.github.io/simroro/" });
   more.textContent = "더 많은 정보 보러가기 ↓";
   root.appendChild(more);
   window.scrollTo(0, 0);
+}
+
+function igBox() {
+  var box = el("div", { class: "ig-follow" });
+  var note = el("p"); note.textContent = "케로로 신상·테스트 소식은";
+  var link = el("a", { class: "btn btn-ig", href: "https://www.instagram.com/463simroro/", target: "_blank", rel: "noopener noreferrer" });
+  link.textContent = "인스타 @463simroro 팔로우 ↗";
+  box.appendChild(note); box.appendChild(link);
+  var minis = document.querySelectorAll(".ig-mini");
+  for (var i = 0; i < minis.length; i++) minis[i].hidden = true;
+  return box;
 }
 
 function finish() {
@@ -2445,5 +2459,6 @@ var existing = savedCharacter();
 if (existing) renderResult(existing, true);
 else renderIntro();
 </script>
+<script>document.addEventListener("click",function(e){var t=e.target;if(t.closest&&t.closest("#screen button")){var m=document.querySelectorAll(".ig-mini");for(var i=0;i<m.length;i++)m[i].hidden=true}},true)</script>
 </body>
 </html>

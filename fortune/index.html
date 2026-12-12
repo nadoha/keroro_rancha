@@ -7,15 +7,15 @@
 <title>오늘의 케로로 운세 | 인스타 심로로</title>
 <meta name="description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nadoha.github.io/keroro_rancha/fortune/">
+<meta property="og:url" content="https://simroro.github.io/keroro_rancha/fortune/">
 <meta property="og:title" content="오늘의 케로로 운세 | 인스타 심로로">
 <meta name="twitter:title" content="오늘의 케로로 운세 | 인스타 심로로">
 <meta property="og:description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
-<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/fortune/og.jpg">
+<meta property="og:image" content="https://simroro.github.io/keroro_rancha/fortune/og.jpg">
 <meta property="og:image:width" content="840">
 <meta property="og:image:height" content="1188">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/fortune/og.jpg">
+<meta name="twitter:image" content="https://simroro.github.io/keroro_rancha/fortune/og.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100dvh;background:#FFFDF7 linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px);background-image:linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,58,139,.09) 1px,transparent 1px);background-size:22px 22px;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all}
@@ -29,6 +29,7 @@ canvas,#result img{display:block;width:100%;height:auto}
 .btn{width:100%;min-height:52px;border:2.5px solid #111;border-radius:6px;font-family:inherit;font-weight:900;font-size:1.02rem;text-align:center;color:#111}
 .btn{display:flex;align-items:center;justify-content:center;background:#8CE000;box-shadow:4px 4px 0 #111;cursor:pointer;text-decoration:none}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.ig-follow{margin:14px 0 4px;text-align:center}.ig-follow p{margin:0 0 8px;font-weight:800;font-size:.95rem;color:#111}.btn-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)!important;color:#fff!important}.ig-mini{text-align:center;margin:18px 0 6px;font-size:.8rem;font-weight:700;opacity:.7}.ig-mini a{color:inherit}
 .red{background:#E8412C;color:#fff}.ghost{background:#FFFDF7}.navy{background:#233A8B;color:#fff}
 #result{display:flex;flex-direction:column;gap:12px}
 #result img{border:2.5px solid #111;box-shadow:4px 4px 0 #111}
@@ -48,8 +49,10 @@ canvas,#result img{display:block;width:100%;height:auto}
   <img id="card" alt="오늘의 운세 결과">
   <p style="margin:0;font-weight:800">내일 오면 새 운세가 나와요</p>
   <button class="btn red" id="share">★ 운세 공유하기</button>
-  <a class="btn navy" href="https://nadoha.github.io/simroro/">더 많은 정보 보러가기 ↓</a>
+  <div class="ig-follow"><p>케로로 신상·테스트 소식은</p><a class="btn btn-ig" href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">인스타 @463simroro 팔로우 ↗</a></div>
+  <a class="btn navy" href="https://simroro.github.io/simroro/">더 많은 정보 보러가기 ↓</a>
  </section>
+ <p class="ig-mini"><a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">케로로 소식 · 인스타 @463simroro</a></p>
 </main>
 <script>
 var WHO=[
@@ -125,7 +128,7 @@ function show(){
   return load("img/"+f.key+".webp").then(function(art){
     var c=card(f,art);$("card").src=c.toDataURL("image/png");
     c.toBlob(function(b){if(b&&typeof File==="function")file=new File([b],"keroro-fortune.png",{type:"image/png"})},"image/png");
-    $("intro").hidden=true;$("result").hidden=false;window.scrollTo(0,0);
+    $("intro").hidden=true;$("result").hidden=false;var igm=document.querySelector(".ig-mini");if(igm)igm.hidden=true;window.scrollTo(0,0);
     try{localStorage.setItem("fortune-seen",today())}catch(e){}
   });
 }

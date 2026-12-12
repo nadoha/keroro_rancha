@@ -10,15 +10,15 @@
 <meta name="description" content="돌발 상황 12개를 해결해 봐. 네가 지휘관이라면 침략 성공률은 몇 %?">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://nadoha.github.io/keroro_rancha/invasion/">
+<meta property="og:url" content="https://simroro.github.io/keroro_rancha/invasion/">
 <meta property="og:title" content="퍼렁별 침략 작전 성공률 테스트 | 인스타 심로로">
 <meta name="twitter:title" content="퍼렁별 침략 작전 성공률 테스트 | 인스타 심로로">
 <meta property="og:description" content="돌발 상황 12개를 해결해 봐. 네가 지휘관이라면 침략 성공률은 몇 %?">
-<meta property="og:image" content="https://nadoha.github.io/keroro_rancha/invasion/cover.jpg">
+<meta property="og:image" content="https://simroro.github.io/keroro_rancha/invasion/cover.jpg">
 <meta property="og:image:width" content="840">
 <meta property="og:image:height" content="1188">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://nadoha.github.io/keroro_rancha/invasion/cover.jpg">
+<meta name="twitter:image" content="https://simroro.github.io/keroro_rancha/invasion/cover.jpg">
 <style>
 :root{--ink:#111;--ivory:#FFFDF7;--green:#8CE000;--yellow:#FFD400;--navy:#233A8B;--red:#E8412C;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -42,6 +42,7 @@ h1{margin:0 0 10px;font-size:1.7rem;line-height:1.3;letter-spacing:-.03em;text-a
 .lead{margin:0 0 14px;text-align:center;font-size:.95rem}
 .btn,.answer{width:100%;border:2.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;color:var(--ink);background:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .btn{min-height:52px;padding:10px 12px;font-weight:900;font-size:1.02rem;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.ig-follow{margin:14px 0 4px;text-align:center}.ig-follow p{margin:0 0 8px;font-weight:800;font-size:.95rem;color:#111}.btn-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)!important;color:#fff!important}.ig-mini{text-align:center;margin:18px 0 6px;font-size:.8rem;font-weight:700;opacity:.7}.ig-mini a{color:inherit}
 .btn-primary{background:var(--green)}.btn-sun{background:var(--yellow)}.btn-ghost{background:var(--ivory)}.btn-navy{background:var(--navy);color:#fff}.btn-red{background:var(--red);color:#fff}
 .btn:disabled{opacity:.35;cursor:default}
 .answer:active,.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
@@ -113,7 +114,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offse
 </style>
 </head>
 <body>
-<main class="shell"><div id="screen"></div></main>
+<main class="shell"><div id="screen"></div><p class="ig-mini"><a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">케로로 소식 · 인스타 @463simroro</a></p></main>
 <script type="application/json" id="data">
 {
  "start": 40,
@@ -258,6 +259,17 @@ function button(cls, text, fn) {
   b.addEventListener("click", fn);
   return b;
 }
+function igBox() {
+  var box = el("div", { class: "ig-follow" });
+  var note = el("p"); note.textContent = "케로로 신상·테스트 소식은";
+  var link = el("a", { class: "btn btn-ig", href: "https://www.instagram.com/463simroro/", target: "_blank", rel: "noopener noreferrer" });
+  link.textContent = "인스타 @463simroro 팔로우 ↗";
+  box.appendChild(note); box.appendChild(link);
+  var minis = document.querySelectorAll(".ig-mini");
+  for (var i = 0; i < minis.length; i++) minis[i].hidden = true;
+  return box;
+}
+
 function show(node) { screenEl.textContent = ""; screenEl.appendChild(node); window.scrollTo(0, 0); }
 
 function intro() {
@@ -353,8 +365,9 @@ function result() {
   card.appendChild(el("p", { class: "found" }, "발견한 엔딩 " + count + " / " + Object.keys(DATA.endings).length));
   var actions = el("div", { class: "actions" });
   actions.appendChild(button("btn btn-red", "★ 결과 공유하기", function () { share(verdict, end); }));
+  actions.appendChild(igBox());
   actions.appendChild(button("btn btn-ghost", "다시 침략하기", start));
-  actions.appendChild(el("a", { class: "btn btn-navy", href: "https://nadoha.github.io/simroro/" }, "더 많은 정보 보러가기 ↓"));
+  actions.appendChild(el("a", { class: "btn btn-navy", href: "https://simroro.github.io/simroro/" }, "더 많은 정보 보러가기 ↓"));
   card.appendChild(actions);
   show(card);
   shot = makeShot(verdict, end);
@@ -451,5 +464,6 @@ function share() {
 }
 intro();
 </script>
+<script>document.addEventListener("click",function(e){var t=e.target;if(t.closest&&t.closest("#screen button")){var m=document.querySelectorAll(".ig-mini");for(var i=0;i<m.length;i++)m[i].hidden=true}},true)</script>
 </body>
 </html>
